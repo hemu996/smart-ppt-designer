@@ -66,5 +66,10 @@
   "story.notes.evidence": "Evidence",
   "story.notes.transition": "Transition",
   "story.notes.qa": "Likely question",
-  "story.send": "Generate prompt with storyline and notes"
+  "story.send": "Generate prompt with storyline and notes",
+  "preview.scanning": "Scanning decks…",
+  "preview.rescan": "Rescan",
+  "preview.manualHint": "Or paste a full .pptx path and press Enter",
+  "preview.manualAdd": "Add",
+  "preview.scanFailed": "Scan failed"
 }

@@ -66,5 +66,10 @@
   "story.notes.evidence": "论据",
   "story.notes.transition": "过渡",
   "story.notes.qa": "预判追问",
-  "story.send": "生成带叙事与备注的指令"
+  "story.send": "生成带叙事与备注的指令",
+  "preview.scanning": "正在扫描稿件…",
+  "preview.rescan": "重新扫描",
+  "preview.manualHint": "或粘贴一份 .pptx 的完整路径，回车添加",
+  "preview.manualAdd": "添加",
+  "preview.scanFailed": "扫描失败"
 }

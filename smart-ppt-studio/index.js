@@ -11,9 +11,9 @@
  * it straight out of the .pptx zip keeps that promise with no extra dependency
  * and no Office installation — the bytes are already in the file.
  */
-import { readFile, stat } from 'node:fs/promises'
+import { readFile, stat, readdir } from 'node:fs/promises'
 import { inflateRawSync } from 'node:zlib'
-import { extname, join, resolve, basename, sep } from 'node:path'
+import { extname, join, resolve, basename, dirname, sep } from 'node:path'
 import { createHash } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
@@ -35,6 +35,42 @@ const PROBE_ROUTE = '/smart-ppt-studio/probe'
  */
 const PREVIEW_ROUTE = '/smart-ppt-studio/preview'
 const PREVIEW_ASSET = '/smart-ppt-studio/preview-asset'
+
+/**
+ * Discovery route: which decks exist on this machine, newest first.
+ *
+ * The preview tab cannot ask the browser's file picker for a folder, so without
+ * this the deck list stays empty until something writes it. The route walks the
+ * skill's `output/` directories plus the workspace, bounded in depth and count,
+ * and returns only `.pptx` paths with size and mtime — never file contents.
+ */
+const DECKS_ROUTE = '/smart-ppt-studio/decks'
+
+/**
+ * Roots worth scanning, in the order their results are merged.
+ *
+ * `process.cwd()` is the plugin package itself when the bundle is loaded from a
+ * profile dependency, and that directory holds no decks. The workspace is its
+ * parent, so a cwd whose basename is this package falls back one level. An
+ * installation that does expose DSH_WORKSPACE wins over both guesses.
+ */
+function deckRoots() {
+  const home = process.env.USERPROFILE || process.env.HOME || '.'
+  const roots = []
+  const explicit = process.env.DSH_WORKSPACE
+  if (explicit) {
+    roots.push(explicit)
+  } else {
+    const cwd = process.cwd()
+    if (basename(cwd) === 'smart-ppt-studio') {
+      roots.push(dirname(cwd))
+    } else {
+      roots.push(cwd)
+    }
+  }
+  roots.push(join(home, '.dsh', 'skills', 'smart-ppt-designer'))
+  return roots
+}
 
 /**
  * Where rendered page images live. Kept under the user's home rather than the
@@ -430,6 +466,116 @@ function createPreviewAssetHandler(admit) {
   }
 }
 
+/**
+ * Walk a root for `.pptx` files, bounded in depth, directory count and results.
+ *
+ * The bound matters: a workspace can hold hundreds of decks across nested
+ * folders, and an unbounded walk on a large tree would stall the panel.
+ */
+async function walkDecks(root, budget) {
+  const found = []
+  const queue = [{ dir: root, depth: 0 }]
+  let visited = 0
+  while (queue.length > 0 && found.length < budget.maxFiles && visited < budget.maxDirs) {
+    const { dir, depth } = queue.shift()
+    visited += 1
+    let entries
+    try {
+      entries = await readdir(dir, { withFileTypes: true })
+    } catch {
+      continue
+    }
+    for (const ent of entries) {
+      const name = ent.name
+      if (name.startsWith('.') || name === 'node_modules') continue
+      const full = join(dir, name)
+      if (ent.isDirectory()) {
+        if (depth < budget.maxDepth) queue.push({ dir: full, depth: depth + 1 })
+        continue
+      }
+      if (!ALLOWED_EXT.has(extname(name).toLowerCase())) continue
+      try {
+        const st = await stat(full)
+        if (!st.isFile() || st.size < 1024) continue
+        found.push({ path: full, size: st.size, mtime: st.mtimeMs })
+      } catch {
+        /* a file that vanished mid-walk is simply not listed */
+      }
+      if (found.length >= budget.maxFiles) break
+    }
+  }
+  return found
+}
+
+/**
+ * Answer which decks are available, newest first.
+ *
+ * Returns `{ ok, decks: [{path, name, size, mtime}], scanned }`. Sorted by
+ * mtime descending so the deck just built appears at the top — that is the
+ * "the one I am working on" the preview tab wants to show first.
+ */
+function createDecksHandler(admit) {
+  return async (req, res) => {
+    try {
+      const rejection = admit ? admit(req) : undefined
+      if (rejection) {
+        return send(res, rejection, 'rejected', { 'Content-Type': 'text/plain; charset=utf-8' })
+      }
+      if (req.method !== 'GET' && req.method !== 'POST') {
+        return send(res, 405, 'GET or POST only', { 'Content-Type': 'text/plain; charset=utf-8' })
+      }
+
+      // An explicit root may be supplied; otherwise scan the defaults.
+      let extraRoot = ''
+      if (req.method === 'POST') {
+        try {
+          const body = await readRequestBody(req)
+          const parsed = JSON.parse(body || '{}')
+          if (parsed && typeof parsed.root === 'string') extraRoot = parsed.root
+        } catch {
+          /* an unparsable body just means "scan the defaults" */
+        }
+      }
+
+      const roots = extraRoot ? [resolve(extraRoot)].concat(deckRoots()) : deckRoots()
+      const budget = { maxDepth: 5, maxDirs: 900, maxFiles: 200 }
+      const seen = new Set()
+      const all = []
+      for (const root of roots) {
+        try {
+          const st = await stat(root)
+          if (!st.isDirectory()) continue
+        } catch {
+          continue
+        }
+        const list = await walkDecks(root, budget)
+        for (const item of list) {
+          const key = resolve(item.path)
+          if (seen.has(key)) continue
+          seen.add(key)
+          all.push({
+            path: item.path,
+            name: basename(item.path),
+            size: item.size,
+            mtime: Math.round(item.mtime),
+          })
+        }
+        if (all.length >= budget.maxFiles) break
+      }
+
+      all.sort((a, b) => b.mtime - a.mtime)
+      const decks = all.slice(0, 60)
+      return send(res, 200, JSON.stringify({ ok: true, decks, scanned: roots.length }), {
+        'Content-Type': 'application/json; charset=utf-8',
+      })
+    } catch (error) {
+      return send(res, 500, JSON.stringify({ ok: false, error: String(error && error.message).slice(0, 200) }), {
+        'Content-Type': 'application/json; charset=utf-8',
+      })
+    }
+  }
+}
+
 /** Read a small request body as UTF-8 text, bounded to 1 MiB. */
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
@@ -469,6 +615,7 @@ export function apply(ctx) {
   const probeHandler = createProbeHandler(admit)
   const previewHandler = createPreviewHandler(admit)
   const previewAssetHandler = createPreviewAssetHandler(admit)
+  const decksHandler = createDecksHandler(admit)
   const register = () => webServer.register({ kind: 'prefix', path: ROUTE, handler })
   const registerProbe = () => webServer.register({ kind: 'prefix', path: PROBE_ROUTE, handler: probeHandler })
   // Order matters: '/smart-ppt-studio/preview' is a prefix of
@@ -477,6 +624,7 @@ export function apply(ctx) {
   // non-POST). Both are exact-prefix registrations, so the resolver hands the
   // first match the request.
   const registerPreviewAsset = () => webServer.register({ kind: 'prefix', path: PREVIEW_ASSET, handler: previewAssetHandler })
+  const registerDecks = () => webServer.register({ kind: 'prefix', path: DECKS_ROUTE, handler: decksHandler })
   const registerPreview = () => webServer.register({ kind: 'prefix', path: PREVIEW_ROUTE, handler: previewHandler })
 
   if (typeof ctx.effect === 'function') {
@@ -484,10 +632,12 @@ export function apply(ctx) {
     ctx.effect(registerProbe, 'smart-ppt-studio: template availability probe')
     ctx.effect(registerPreview, 'smart-ppt-studio: page preview render route')
     ctx.effect(registerPreviewAsset, 'smart-ppt-studio: page preview image route')
+    ctx.effect(registerDecks, 'smart-ppt-studio: deck discovery route')
   } else {
     register()
     registerProbe()
     registerPreview()
     registerPreviewAsset()
+    registerDecks()
   }
 }

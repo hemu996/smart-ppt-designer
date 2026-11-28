@@ -92,7 +92,18 @@ def render(pptx_path, out_dir, width=1280, height=720, force=False):
         return {'ok': True, 'slides': n, 'files': final,
                 'elapsed': round(time.time() - t0, 1)}
     except Exception as e:
-        return {'ok': False, 'error': '%s: %s' % (type(e).__name__, str(e)[:300])}
+        msg = str(e)
+        # COM 的原始错误码对用户没有意义。最常见的一种是文件本身 PowerPoint
+        # 打不开（构件损坏、SVG 版本过新、保存中断），此时换成可操作的提示，
+        # 并把原始信息附在括号里，方便排查时回溯。
+        friendly = None
+        if 'com_error' in type(e).__name__ or 'com_error' in msg:
+            friendly = ('PowerPoint 打不开这个文件（通常是文件本身损坏，或用了当前 '
+                        'PowerPoint 版本不支持的构件）。可以先用 PowerPoint 手动打开看看，'
+                        '能打开再去掉「导入」里的动画/嵌入字体重存一份。')
+        if friendly:
+            return {'ok': False, 'error': friendly + ' [原始信息: ' + msg[:120] + ']'}
+        return {'ok': False, 'error': '%s: %s' % (type(e).__name__, msg[:300])}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
