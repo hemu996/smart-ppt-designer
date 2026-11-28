@@ -71,5 +71,9 @@
   "preview.rescan": "重新扫描",
   "preview.manualHint": "或粘贴一份 .pptx 的完整路径，回车添加",
   "preview.manualAdd": "添加",
-  "preview.scanFailed": "扫描失败"
+  "preview.scanFailed": "扫描失败",
+  "effects.injectFull": "✅ 一键注入",
+  "effects.injectBasic": "⚠️ 基础版（平滑切换）",
+  "effects.injectGenerate": "🔧 需生成",
+  "effects.recommend": "推荐理由"
 }

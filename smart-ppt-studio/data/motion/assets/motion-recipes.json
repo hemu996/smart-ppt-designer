@@ -1,0 +1,494 @@
+{
+  "_README": "动效内核表 v9.0.5：从 subskills/ppt-effects 的 15 份 spec.json 抽出「不受版式/页数约束」的动画参数。v9.0.5 起 15 条全部有归属，不再有「不能叠加」的排除项：A 转场类(1/3/5/9/10)→apply_motion.py；B 形变对象类(2/4)→apply_effect_unit.py；C 页内 timing 类(6/7)→apply_effect_unit.py 从参考件抽形状+timing 注入 1 页；D 无独特内核(8)→本包淡入+morph 等价覆盖。页数是原参考稿内容长度，不是动画门槛。",
+  "_source": "HY-hue113/ppt-effects commit dd00562 (v1.1.0)，MIT；原 10 条参数抄自各 effects/*/spec.json，新增 011–015 五条按 v1.1.0 归类，数值未改",
+  "_layers": {
+    "L1": "转场层：p159:morph / 自动换片。任意页数，主链可叠加。",
+    "L2": "延续对象层：同名形状跨页改位置，靠 morph 插值。至少 2 页。",
+    "L3": "整套版式层：固定 25/33 页版式或页内 timing 动画。不与本包版式同时要，走 ppt-master。"
+  },
+  "_usage": "由 scripts/apply_motion.py 读取；design_brief.motion_recipe 填代号；默认不启用。",
+  "recipes": [
+    {
+      "id": "效果1",
+      "name": "湖景斜切滑入",
+      "tier": 1,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "sweep_pair",
+        "desc": "标题自左、斜切色块自右，两页起止位形，同名对象插值",
+        "min_slides": 2
+      },
+      "overlayable": true,
+      "notes": "原稿 2 页只是示例长度；任意页数可只借 morph + 一组起止位形。"
+    },
+    {
+      "id": "效果2",
+      "name": "玻璃碎片散开",
+      "tier": 3,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 2000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "frame_burst",
+        "desc": "4 块 useBgFill 玻璃框：叠在中心 → 散开放大 → 排成一行；至少 2 页（叠/散）",
+        "min_slides": 2
+      },
+      "overlayable": "unit",
+      "conditions": [
+        "玻璃框靠 useBgFill 透出 p:bg 背景，浅亮底上会隐形或白块压字（2026-11-08 实测）"
+      ],
+      "notes": "2026-11-08 实测：在浅色宣纸封面全失效，只能用于有明显明暗层次的照片页。原稿 3 页短版 / 19 页长版均是示例长度。",
+      "unit_script": "scripts/apply_effect_unit.py",
+      "unit_kind": "B 形变对象",
+      "min_slides": 2
+    },
+    {
+      "id": "效果3",
+      "name": "哲学字动",
+      "tier": 2,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1200,
+        "spd": "slow",
+        "advance": "auto"
+      },
+      "continuation": {
+        "kind": "type_scroll",
+        "desc": "巨型字/字母跨页位移重排，照片整页穿插",
+        "min_slides": 2
+      },
+      "overlayable": true,
+      "notes": "原稿 12 页 = 图数×2+2，是内容页数公式，不是动画门槛；只借字形位移不需 12 页。"
+    },
+    {
+      "id": "效果4",
+      "name": "扇形展开",
+      "tier": 3,
+      "layer": "L1",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 2000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "fan_expand",
+        "desc": "12 片扇形收拢→展开，需整页照片做 blipFill",
+        "min_slides": 2
+      },
+      "overlayable": "unit",
+      "conditions": [
+        "扇形靠照片明暗显形，纯色底不成立"
+      ],
+      "notes": "扇片依赖照片明暗，纯色底不成立。",
+      "unit_script": "scripts/apply_effect_unit.py",
+      "unit_kind": "B 形变对象",
+      "min_slides": 2
+    },
+    {
+      "id": "效果5",
+      "name": "三段上滚",
+      "tier": 2,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1500,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "text_scroll",
+        "desc": "同一批文本框三页 y 递进上移；不是动画，是几何位移。该退场的须整体出画",
+        "min_slides": 3
+      },
+      "overlayable": true,
+      "notes": "滚动靠坐标不靠 timing，最干净、最不依赖照片。原稿 3 页即滚动所需最小页数，可挂任意一章。"
+    },
+    {
+      "id": "效果6",
+      "name": "加载指针",
+      "tier": 1,
+      "layer": "L3",
+      "transition": {
+        "effect": "fade",
+        "duration_ms": 800,
+        "spd": "med"
+      },
+      "continuation": {
+        "kind": "pointer_spin",
+        "desc": "单页七段变速旋转指针，需 p:timing 页内动画"
+      },
+      "overlayable": "unit",
+      "notes": "页内 timing 动画 + 深色底，绑整套版式；主链不叠加。",
+      "unit_script": "scripts/apply_effect_unit.py",
+      "unit_kind": "C 页内 timing",
+      "min_slides": 1,
+      "conditions": [
+        "参考件是深色开场（实测导出第2页近全黑），与本包「背景必须明亮」冲突；如需用请先与用户确认",
+        "注入页会带参考件媒体，rels 不能重复 rId、不能带 notesSlide"
+      ],
+      "dark_opening": true
+    },
+    {
+      "id": "效果7",
+      "name": "环形开场",
+      "tier": 3,
+      "layer": "L3",
+      "transition": {
+        "effect": "fade",
+        "duration_ms": 800,
+        "spd": "med"
+      },
+      "continuation": {
+        "kind": "blade_sweep",
+        "desc": "48 片刀片扫光开场→圆形取景→四字散排"
+      },
+      "overlayable": "unit",
+      "notes": "原稿 25 页是那份示范稿长度，不是动画门槛；但刀片扫光需页内 timing + 整套版式，主链不叠加。需要时走 ppt-master 并只取开场 8 页。",
+      "unit_script": "scripts/apply_effect_unit.py",
+      "unit_kind": "C 页内 timing",
+      "min_slides": 1,
+      "conditions": [
+        "参考件是深色开场（实测导出第2页近全黑），与本包「背景必须明亮」冲突；如需用请先与用户确认",
+        "注入页会带参考件媒体，rels 不能重复 rId、不能带 notesSlide"
+      ],
+      "dark_opening": true
+    },
+    {
+      "id": "效果8",
+      "name": "纯矢量动画",
+      "tier": 2,
+      "layer": "L3",
+      "transition": {
+        "effect": "fade",
+        "duration_ms": 800,
+        "spd": "med"
+      },
+      "continuation": {
+        "kind": "vector_deck",
+        "desc": "33 页纯矢量整份版式，只换文字"
+      },
+      "overlayable": "equivalent",
+      "notes": "33 页纯矢量稿的动画就是「每页 1–3 个淡入 + morph」，本包已有，无需注入。要它的版式走 motion_mode=route。",
+      "unit_kind": "D 等价覆盖"
+    },
+    {
+      "id": "效果9",
+      "name": "金边弧线",
+      "tier": 3,
+      "layer": "L1",
+      "transition": {
+        "effect": "slow_fade",
+        "duration_ms": 2000,
+        "spd": "slow",
+        "advance": "auto",
+        "auto_advance_ms": 2000,
+        "xml": "<p:transition spd=\"slow\" p14:dur=\"2000\">"
+      },
+      "continuation": {
+        "kind": "auto_advance",
+        "desc": "每页 advTm=2000 自动换片 2 秒，节奏核心"
+      },
+      "overlayable": true,
+      "notes": "原稿 19 页是内容长度；「自动换片 2 秒」可直接叠到任意页数的主链稿，视觉层（弧线/大数字）不借。"
+    },
+    {
+      "id": "效果10",
+      "name": "暗红塔影",
+      "tier": 3,
+      "layer": "L1",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1800,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "manual_morph",
+        "desc": "morph 需手工注入（inject_morph.py 有硬编码路径）"
+      },
+      "overlayable": true,
+      "notes": "原稿 11 页是内容长度；只借 1.8s morph 转场。视觉层（暗红线稿/光晕）属整套版式，不借。"
+    },
+    {
+      "id": "效果11",
+      "name": "中式滑转（多图面板）",
+      "tier": 2,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1100,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "panel_slide",
+        "desc": "每张竖版图一块面板，滑动换页；N 张图→N+1 页，同名面板跨页 morph",
+        "min_slides": 2
+      },
+      "overlayable": "template-clone",
+      "conditions": [
+        "需要 2–9 张竖版图（比例≈0.81）",
+        "页数随图片数增长，仅适合多图集章节"
+      ],
+      "notes": "v1.1.0 新增。原稿 10 页只是 9 图示例；动画内核=竖版面板滑动 morph，可只借转场。",
+      "route": "template-clone",
+      "adapter": "scripts/adapt_effect_template.py",
+      "note": " 【v9.0.8】按用户口径改用上游 template-clone 原版管线：复制参考件骨架→换图换字调色→动画/造型一律不动；不再用简化注入器。"
+    },
+    {
+      "id": "效果12",
+      "name": "六边形旋转",
+      "tier": 3,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "hexagon_rotate",
+        "desc": "白线外六边形旋转 + 图片填充内六边形，同名形状跨页插值",
+        "min_slides": 2
+      },
+      "overlayable": "template-clone",
+      "conditions": [
+        "需要六边形形状单元（本包可注入 2 页同名形状）"
+      ],
+      "notes": "v1.1.0 新增。整套 6 页结构属 L3，但『六边形旋转』是可抽的形变对象内核。",
+      "route": "template-clone",
+      "adapter": "scripts/adapt_effect_template.py",
+      "note": " 【v9.0.8】按用户口径改用上游 template-clone 原版管线：复制参考件骨架→换图换字调色→动画/造型一律不动；不再用简化注入器。"
+    },
+    {
+      "id": "效果13",
+      "name": "模糊遮罩（大字位移）",
+      "tier": 2,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "text_three_stage",
+        "desc": "模糊满页底图 + 大字三段位移（飞入/停留/推出），同名文本跨页 morph",
+        "min_slides": 3
+      },
+      "overlayable": "template-clone",
+      "conditions": [
+        "需要 1–5 张横构图照片",
+        "大字三段位移需 ≥3 页起止位形"
+      ],
+      "notes": "v1.1.0 新增，含 ask_count（1–5 张）。动画内核=大字位移 morph，任意页数可借。",
+      "route": "template-clone",
+      "adapter": "scripts/adapt_effect_template.py",
+      "note": " 【v9.0.8】按用户口径改用上游 template-clone 原版管线：复制参考件骨架→换图换字调色→动画/造型一律不动；不再用简化注入器。"
+    },
+    {
+      "id": "效果14",
+      "name": "立体图片轮播",
+      "tier": 3,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "carousel_push",
+        "desc": "顶部 01–10 标签 + 主图/缩略图左右推拉，同名形状跨页插值",
+        "min_slides": 3
+      },
+      "overlayable": "template-clone",
+      "conditions": [
+        "需要 3–10 张横图",
+        "主图与缩略图同图重复"
+      ],
+      "notes": "v1.1.0 新增。整套 11 页轮播属 L3，但『左右推拉』是可抽的形变对象内核。",
+      "route": "template-clone",
+      "adapter": "scripts/adapt_effect_template.py",
+      "note": " 【v9.0.8】按用户口径改用上游 template-clone 原版管线：复制参考件骨架→换图换字调色→动画/造型一律不动；不再用简化注入器。"
+    },
+    {
+      "id": "效果15",
+      "name": "枫叶飘动",
+      "tier": 1,
+      "layer": "L3",
+      "transition": {
+        "effect": "none"
+      },
+      "continuation": {
+        "kind": "leaflet_path",
+        "desc": "单页满版底图 + 枫叶路径飘动（含 fade/motion/rotation/scale/durations_ms）",
+        "min_slides": 1
+      },
+      "overlayable": "template-clone",
+      "conditions": [
+        "需要 1 张 16:9 暖色横图",
+        "页内 timing 动画单元，从参考件抽首页形状"
+      ],
+      "notes": "v1.1.0 新增。单页装饰性路径动画，直接注入 timing 单元即可，不换链。",
+      "route": "template-clone",
+      "adapter": "scripts/adapt_effect_template.py",
+      "note": " 【v9.0.8】按用户口径改用上游 template-clone 原版管线：复制参考件骨架→换图换字调色→动画/造型一律不动；不再用简化注入器。"
+    },
+    {
+      "id": "效果18",
+      "name": "摄像机动态转场",
+      "tier": 2,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1200,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "camera_swing",
+        "desc": "三层图层固定，遮罩旋转+平滑切换做镜头甩动",
+        "min_slides": 2
+      },
+      "overlayable": true,
+      "notes": "只需 1 张 16:9 横图 + 一行副标题。"
+    },
+    {
+      "id": "效果19",
+      "name": "情景演绎（双版本）",
+      "tier": 2,
+      "layer": "L1+L2+L3",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 900,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "scene_act",
+        "desc": "电话对话→五张招式卡逐张入场",
+        "min_slides": 5
+      },
+      "overlayable": false,
+      "notes": "有透明 PNG 主体用抠图版（7-10 张），否则免抠图版（5-6 张）；调用前先问这一句。"
+    },
+    {
+      "id": "效果20",
+      "name": "照片接力转场",
+      "tier": 2,
+      "layer": "L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 1000,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "photo_relay",
+        "desc": "照片画布外待命→成为整页背景→下一张进场",
+        "min_slides": 3
+      },
+      "overlayable": true,
+      "notes": "同一张照片有两种承载（图片对象 / 背景图），换图要同时换。"
+    },
+    {
+      "id": "效果21",
+      "name": "词云开场",
+      "tier": 1,
+      "layer": "L3",
+      "transition": {
+        "effect": "none",
+        "duration_ms": 0,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "wordcloud",
+        "desc": "13 段文字飞入并旋转成词云炸开",
+        "min_slides": 1
+      },
+      "overlayable": false,
+      "notes": "单页、白字黑底，强调色不可改（实测改色像素差 0.00）。"
+    },
+    {
+      "id": "效果22",
+      "name": "园林摄影集",
+      "tier": 2,
+      "layer": "L1+L2",
+      "transition": {
+        "effect": "morph",
+        "option": "byObject",
+        "duration_ms": 900,
+        "spd": "slow",
+        "advance": "on-click"
+      },
+      "continuation": {
+        "kind": "gallery_chapters",
+        "desc": "四章相册，章节页大编号+四角相机参数",
+        "min_slides": 17
+      },
+      "overlayable": false,
+      "notes": "照片不足 17 张会循环使用，需先确认能否接受重复。"
+    }
+  ],
+  "_v14_precedent": {
+    "file": "D:/文档/deepseek-harness/default-workspace/生涯发展报告_V14/add_morph_v14.py",
+    "what": "20 页稿全篇 morph 0.8s + 同名 morph_ribbon 进度带逐页变宽，PowerPoint COM 真开通过",
+    "why_it_works": "转场层与延续对象层都不依赖页数与版式，是本项目唯一成功先例"
+  },
+  "_units": {
+    "A": "转场类：1/3/5/9/10 → scripts/apply_motion.py（改 p:transition，任意页数）",
+    "B": "形变对象类：2 玻璃 / 4 扇形 → scripts/apply_effect_unit.py（注入 2 页同名形状，morph 插值）",
+    "C": "页内 timing 类：6 七段指针 / 7 48 片刀片 → scripts/apply_effect_unit.py（从参考件抽首页形状+timing，spid 重映射，媒体一并带入）",
+    "D": "无独特内核：8 纯矢量（就是淡入+morph）→ 本包已覆盖，标等价，不注入"
+  },
+  "_v905_verified": {
+    "method": "逐个隔离 PowerPoint COM 真开（连开多实例会假失败）",
+    "results": {
+      "效果2": "22 页 / morph 22 / 第2页渲染有内容(亮度214,std45)",
+      "效果4": "22 页 / morph 22 / 第2页渲染有内容(亮度214,std45)",
+      "效果6": "21 页 / morph 20 / timing页 1 / 深色开场(亮度12)",
+      "效果7": "21 页 / morph 20 / timing页 1 / 深色开场(亮度0)"
+    }
+  },
+  "_v907_upstream": {
+    "commit": "dd00562",
+    "release": "v1.1.0",
+    "date": "2026-11-11",
+    "added": [
+      "效果11",
+      "效果12",
+      "效果13",
+      "效果14",
+      "效果15"
+    ],
+    "note": "新增 011–015 五个效果；原 10 条内核不变；更新预览图为 jpg、check_materials.py 覆盖 15 条"
+  },
+  "_v908_note": "用户 2026-11-12 指正：不要为了「不换链/不加页」把动效削成只剩转场或占位形状。除用户明确限制页数外，一律按上游原版效果做（template-clone：复制参考件、换图换字调色、保留全部 morph/页内 timing）。011–015 参考件已补齐 6 份。"
+}

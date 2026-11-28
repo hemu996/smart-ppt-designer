@@ -656,7 +656,14 @@
    "requirement": "1 张 4:3 横构图风景照，且不能太暗（黑标题压底图，亮度低于 140 会看不见）",
    "preview": "docs/preview/效果1_湖景斜切滑入.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/001_湖景斜切"
+   "dir": "subskills/ppt-effects/effects/001_湖景斜切",
+   "inject": "basic",
+   "scenes": [
+    "汇报",
+    "通用",
+    "稳"
+   ],
+   "recommend_reason": "最不容易出错的一套，适合正式汇报"
   },
   {
    "id": "效果2",
@@ -677,7 +684,14 @@
     "short",
     "long"
    ],
-   "dir": "subskills/ppt-effects/effects/002_玻璃碎片"
+   "dir": "subskills/ppt-effects/effects/002_玻璃碎片",
+   "inject": "full",
+   "scenes": [
+    "发布会",
+    "产品",
+    "冲击力"
+   ],
+   "recommend_reason": "四块玻璃散开再排齐，视觉记忆点最强"
   },
   {
    "id": "效果3",
@@ -695,7 +709,14 @@
    "requirement": "1–5 张照片（推荐 4–5 张），按画幅比例匹配槽位；页数 = 图数×2+2，标签数 = 图数",
    "preview": "docs/preview/效果3_哲学字动.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/003_哲学字动"
+   "dir": "subskills/ppt-effects/effects/003_哲学字动",
+   "inject": "basic",
+   "scenes": [
+    "学术",
+    "论文",
+    "极简"
+   ],
+   "recommend_reason": "整页文字位移，适合讲概念的学术场"
   },
   {
    "id": "效果4",
@@ -713,7 +734,14 @@
    "requirement": "1 张横构图照片（约 1.77），同一张铺满整页并切成 12 片扇形",
    "preview": "docs/preview/效果4_扇形展开.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/004_扇形展开"
+   "dir": "subskills/ppt-effects/effects/004_扇形展开",
+   "inject": "full",
+   "scenes": [
+    "开场",
+    "活动",
+    "热闹"
+   ],
+   "recommend_reason": "扇形一下展开，适合开场炸场"
   },
   {
    "id": "效果5",
@@ -731,7 +759,14 @@
    "requirement": "1 张照片做整页背景，三页共用，替换一次即可",
    "preview": "docs/preview/效果5_三段上滚.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/005_三段上滚"
+   "dir": "subskills/ppt-effects/effects/005_三段上滚",
+   "inject": "basic",
+   "scenes": [
+    "汇报",
+    "答辩",
+    "叙事"
+   ],
+   "recommend_reason": "正文随翻页上滚，讲多页推进的内容最顺"
   },
   {
    "id": "效果6",
@@ -749,7 +784,14 @@
    "requirement": "1 张深色照片（1200×900 槽位）；亮图会让白色标题与指针失去对比",
    "preview": "docs/preview/效果6_加载指针.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/006_加载指针"
+   "dir": "subskills/ppt-effects/effects/006_加载指针",
+   "inject": "full",
+   "scenes": [
+    "科技",
+    "产品",
+    "单页"
+   ],
+   "recommend_reason": "指针旋转+标题淡入，适合单页封面"
   },
   {
    "id": "效果7",
@@ -767,7 +809,14 @@
    "requirement": "1 张照片（1200×900 槽位）；只做开场 8 页就只换 image1，做整套 25 页则 13 处媒体槽逐一替换（各自按原尺寸裁切）",
    "preview": "docs/preview/效果7_环形开场.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/007_环形开场"
+   "dir": "subskills/ppt-effects/effects/007_环形开场",
+   "inject": "full",
+   "scenes": [
+    "大赛",
+    "路演",
+    "最抓眼"
+   ],
+   "recommend_reason": "48 片刀片扫光，复杂度最高，慎用但很亮"
   },
   {
    "id": "效果8",
@@ -785,7 +834,14 @@
    "requirement": "不依赖照片（纯矢量），只换文字",
    "preview": "docs/preview/效果8_纯矢量动画.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/008_纯矢量动画"
+   "dir": "subskills/ppt-effects/effects/008_纯矢量动画",
+   "inject": "generate",
+   "scenes": [
+    "学术",
+    "纯文字",
+    "无素材"
+   ],
+   "recommend_reason": "不依赖照片，全矢量，适合没图的场"
   },
   {
    "id": "效果9",
@@ -803,7 +859,14 @@
    "requirement": "16 个槽位；少于 16 张可以重复使用同一张（按同图铺槽，不混旧图）",
    "preview": "docs/preview/效果9_金边弧线.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/009_金边弧线"
+   "dir": "subskills/ppt-effects/effects/009_金边弧线",
+   "inject": "basic",
+   "scenes": [
+    "高端",
+    "汇报",
+    "沉稳"
+   ],
+   "recommend_reason": "深蓝弧线+超大数字，稳重且有质感"
   },
   {
    "id": "效果10",
@@ -821,7 +884,14 @@
    "requirement": "白底主体图（塔/建筑剪影）**或已抠好的透明 PNG** 二选一；非白底、无透明通道的图做不出线稿",
    "preview": "docs/preview/效果10_暗红塔影.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/010_暗红塔影"
+   "dir": "subskills/ppt-effects/effects/010_暗红塔影",
+   "inject": "basic",
+   "scenes": [
+    "国风",
+    "政务",
+    "厚重"
+   ],
+   "recommend_reason": "金线塔影+光晕，适合传统文化或政务"
   },
   {
    "id": "效果11",
@@ -839,7 +909,14 @@
    "requirement": "每张图一块竖版面板（约 15.4×19.1cm，比例 0.81）；N 张图 → N+1 页；少于 2 张做不成，多于 9 张会多出面板。",
    "preview": "docs/preview/效果11_中式滑转.jpg",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/011_中式滑转"
+   "dir": "subskills/ppt-effects/effects/011_中式滑转",
+   "inject": "basic",
+   "scenes": [
+    "国风",
+    "多图",
+    "文化"
+   ],
+   "recommend_reason": "中式面板滑动换页，多图叙事"
   },
   {
    "id": "效果12",
@@ -857,7 +934,14 @@
    "requirement": "每页一张图：铺满整页做底，同时裁进内六边形（两种比例都要用到）；给 1 张可重复用满 6 页，给 4 张则每页各不相同。",
    "preview": "docs/preview/效果12_六边形旋转.jpg",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/012_六边形旋转"
+   "dir": "subskills/ppt-effects/effects/012_六边形旋转",
+   "inject": "basic",
+   "scenes": [
+    "科技",
+    "多图",
+    "几何"
+   ],
+   "recommend_reason": "六边形旋转，科技感强"
   },
   {
    "id": "效果13",
@@ -875,7 +959,14 @@
    "requirement": "1–5 张横构图照片：给 1 张即 5 页共用；给 N 张则第 1–5 页各用一张，不足循环复用。每页统一模糊做底，右侧竖条用同图清晰版切片。",
    "preview": "docs/preview/效果13_模糊遮罩.jpg",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/013_模糊遮罩"
+   "dir": "subskills/ppt-effects/effects/013_模糊遮罩",
+   "inject": "basic",
+   "scenes": [
+    "文学",
+    "意境",
+    "单图"
+   ],
+   "recommend_reason": "模糊底图+大字位移，情绪感强"
   },
   {
    "id": "效果14",
@@ -893,7 +984,14 @@
    "requirement": "3–10 张横图（同一张会在本页主图与缩略图重复出现）；N 张 → N+1 页，标签数随之只减不增。",
    "preview": "docs/preview/效果14_立体图片轮播.jpg",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/014_图片轮播"
+   "dir": "subskills/ppt-effects/effects/014_图片轮播",
+   "inject": "basic",
+   "scenes": [
+    "产品",
+    "图集",
+    "展示"
+   ],
+   "recommend_reason": "立体轮播，适合多图展示"
   },
   {
    "id": "效果15",
@@ -911,7 +1009,14 @@
    "requirement": "1 张 16:9 横图作整页背景（会被拉伸铺满，不做裁切）；色调偏暖、主体偏一侧更好，中心留给标题。",
    "preview": "docs/preview/效果15_枫叶飘动.jpg",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/015_枫叶飘动"
+   "dir": "subskills/ppt-effects/effects/015_枫叶飘动",
+   "inject": "generate",
+   "scenes": [
+    "国风",
+    "诗意",
+    "封面"
+   ],
+   "recommend_reason": "枫叶路径飘动，适合封面或章节"
   },
   {
    "id": "效果16",
@@ -929,7 +1034,14 @@
    "requirement": "不依赖照片：纯形状 + 99 个动画节点的扫光开场，只换文字。",
    "preview": "docs/preview/效果16_扫光动画.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/016_扫光动画"
+   "dir": "subskills/ppt-effects/effects/016_扫光动画",
+   "inject": "generate",
+   "scenes": [
+    "封面",
+    "章节",
+    "无素材"
+   ],
+   "recommend_reason": "纯形状扫光，不依赖素材"
   },
   {
    "id": "效果17",
@@ -947,7 +1059,14 @@
    "requirement": "图片可选：导航骨架不依赖照片，内容区按需放 1–2 张（先经 image-tools 做形状遮罩再放）。",
    "preview": "docs/preview/效果17_纵横导航.png",
    "variants": [],
-   "dir": "subskills/ppt-effects/effects/017_纵横导航"
+   "dir": "subskills/ppt-effects/effects/017_纵横导航",
+   "inject": "generate",
+   "scenes": [
+    "汇报",
+    "导航",
+    "长稿"
+   ],
+   "recommend_reason": "20 页导航骨架，适合有结构的汇报"
   },
   {
    "id": "学术导航0",
@@ -970,7 +1089,109 @@
     "学术绿",
     "学术紫"
    ],
-   "dir": "subskills/ppt-effects/effects/academic/学术导航0"
+   "dir": "subskills/ppt-effects/effects/academic/学术导航0",
+   "inject": "generate",
+   "scenes": [
+    "开题",
+    "论文",
+    "学术"
+   ],
+   "recommend_reason": "与效果17同骨架的学术配色版"
+  },
+  {
+   "id": "效果18",
+   "name": "摄像机动态转场",
+   "tier": 2,
+   "tier_label": "★★ 中等",
+   "tier_reason": "三层图层固定，遮罩旋转+平滑切换做镜头甩动；1 张 16:9 横图+一行副标题",
+   "overlayable": true,
+   "route_key": "overlay",
+   "motion_layer": "L1+L2",
+   "min_slides": 2,
+   "inject": "basic",
+   "src": "v1.3.0",
+   "scenes": [
+    "路演",
+    "电影感",
+    "横图"
+   ],
+   "recommend_reason": "遮罩旋转做镜头甩动，只要一张横图"
+  },
+  {
+   "id": "效果19",
+   "name": "情景演绎（双版本）",
+   "tier": 3,
+   "tier_label": "★★★ 复杂/高级",
+   "tier_reason": "电话对话→五张招式卡；有透明 PNG 用抠图版(7-10张)，否则免抠图版(5-6张)",
+   "overlayable": false,
+   "route_key": "full",
+   "motion_layer": "L1+L2+L3",
+   "min_slides": 5,
+   "inject": "generate",
+   "src": "v1.3.0",
+   "scenes": [
+    "情景",
+    "故事",
+    "多图"
+   ],
+   "recommend_reason": "电话对话+招式卡，适合讲故事"
+  },
+  {
+   "id": "效果20",
+   "name": "照片接力转场",
+   "tier": 2,
+   "tier_label": "★★ 中等",
+   "tier_reason": "照片画布外待命→成为整页背景→下一张进场；同一张照片两种承载，换图要同时换",
+   "overlayable": true,
+   "route_key": "overlay",
+   "motion_layer": "L2",
+   "min_slides": 3,
+   "inject": "basic",
+   "src": "v1.3.0",
+   "scenes": [
+    "相册",
+    "历程",
+    "多图"
+   ],
+   "recommend_reason": "照片接力，适合讲发展历程"
+  },
+  {
+   "id": "效果21",
+   "name": "词云开场",
+   "tier": 1,
+   "tier_label": "★ 简洁",
+   "tier_reason": "单页 13 段文字飞入旋转成词云；白字黑底，强调色不可改",
+   "overlayable": false,
+   "route_key": "full",
+   "motion_layer": "L3",
+   "min_slides": 1,
+   "inject": "generate",
+   "src": "v1.3.0",
+   "scenes": [
+    "开场",
+    "文字",
+    "无素材"
+   ],
+   "recommend_reason": "13 段文字飞成词云，白字黑底"
+  },
+  {
+   "id": "效果22",
+   "name": "园林摄影集",
+   "tier": 2,
+   "tier_label": "★★ 中等",
+   "tier_reason": "33 页相机取景式相册，四章+章节页大编号+四角相机参数；照片不足17张会循环",
+   "overlayable": false,
+   "route_key": "full",
+   "motion_layer": "L1+L2",
+   "min_slides": 17,
+   "inject": "generate",
+   "src": "v1.3.0",
+   "scenes": [
+    "摄影",
+    "展览",
+    "多图"
+   ],
+   "recommend_reason": "相机取景式相册，适合作品集"
   }
  ],
  "templates": [
@@ -4028,5 +4249,27 @@
   "arc": true,
   "block": true,
   "seal": true
+ },
+ "effect_count": 23,
+ "inject_legend": {
+  "full": "一键注入：页内动画直接写进 PPT（apply_effect_unit.py）",
+  "basic": "基础版：只注入通用平滑切换（morph），该效果独特形态需按配方生成",
+  "generate": "需生成：按 recipe + 参考件重建，脚本不能一键完成"
+ },
+ "effect_selection_rule": {
+  "_note": "用户要动效时的必守流程（2026-11-29 用户指定）：给几个选项让用户自己选，并给出推荐。不得默认套用。",
+  "steps": [
+   "1. 先问用途：汇报 / 答辩 / 路演 / 学术 / 国风 / 产品展示，或让用户直接描述场景",
+   "2. 按场景筛 3-5 条，不要一次全 22 条铺开",
+   "3. 每条给：名称、适合场合、一句话推荐理由、能否一键注入（full/basic/generate）",
+   "4. 明确给出你的推荐（标 ★推荐），并说清为什么推它",
+   "5. 等用户选定再执行；用户说\"你定\"才可代选，且要说明选择理由",
+   "6. 不要默认套用任何一条"
+  ],
+  "must_not": [
+   "不要替用户默认选",
+   "不要把 22 条全列出来让用户自己找",
+   "不要推 generate 档却不说明它需要现做"
+  ]
  }
 }

@@ -71,5 +71,9 @@
   "preview.rescan": "Rescan",
   "preview.manualHint": "Or paste a full .pptx path and press Enter",
   "preview.manualAdd": "Add",
-  "preview.scanFailed": "Scan failed"
+  "preview.scanFailed": "Scan failed",
+  "effects.injectFull": "Ready to inject",
+  "effects.injectBasic": "Basic (morph only)",
+  "effects.injectGenerate": "Needs generation",
+  "effects.recommend": "Why"
 }
