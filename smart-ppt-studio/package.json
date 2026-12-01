@@ -1,8 +1,8 @@
 {
   "name": "@local/smart-ppt-studio",
-  "version": "1.9.2",
+  "version": "1.12.0",
   "type": "module",
-  "description": "国赛/创赛级 PPT 设计台（DeepSeek Harness 侧边栏）：19 套视觉系统、29 条红线、13 步工作流、32 条命令、18 条动效、95 份模板清单；本地导入 .pptx 自动抽封面并生成结构速览。",
+  "description": "DeepSeek Harness PPT 设计台。19 套视觉系统、29 条红线、13 步工作流、32 条命令、22 个动效及学术导航、20 条配方、95 份模板目录。",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -13,6 +13,7 @@
   "files": [
     "index.js",
     "client.js",
+    "runtime/",
     "cordis.patch.yml",
     "data/",
     "locale/*.json",

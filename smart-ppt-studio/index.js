@@ -13,10 +13,12 @@
  */
 import { readFile, stat, readdir } from 'node:fs/promises'
 import { inflateRawSync } from 'node:zlib'
-import { extname, join, resolve, basename, dirname, sep } from 'node:path'
+import { extname, join, resolve, basename, dirname, sep, posix } from 'node:path'
 import { createHash } from 'node:crypto'
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { createPreviewRenderer, previewKey } from './runtime/preview.js'
+import { latestReport } from './runtime/report.js'
 
 /** Namespaced so it cannot collide with any other plugin's routes. */
 const ROUTE = '/smart-ppt-studio/thumb'
@@ -138,7 +140,7 @@ function findEntry(buf, want) {
 }
 
 /** Inflate one member using the central-directory metadata. */
-function readMember(buf, entry) {
+function readMember(buf, entry, maxBytes = 8 * 1024 * 1024) {
   const { offset, method, size } = entry
   if (offset + 30 > buf.length || buf.readUInt32LE(offset) !== LOC_SIG) return null
 
@@ -149,10 +151,10 @@ function readMember(buf, entry) {
   if (end > buf.length) return null
 
   const raw = buf.subarray(start, end)
-  if (method === 0) return raw
+  if (method === 0) return raw.length <= maxBytes ? raw : null
   if (method === 8) {
     try {
-      return inflateRawSync(raw)
+      return inflateRawSync(raw, { maxOutputLength: maxBytes })
     } catch {
       return null
     }
@@ -282,78 +284,7 @@ function createProbeHandler(admit) {
   }
 }
 
-/**
- * A deck path maps to one cache directory, keyed by the absolute path plus the
- * file's size and mtime. Re-rendering a deck that changed produces a new key
- * instead of serving the previous version's pages.
- */
-function previewKey(file) {
-  return createHash('sha1').update(file).digest('hex').slice(0, 16)
-}
-
-/** Locate the skill's renderer without assuming a fixed install root. */
-function findRenderer() {
-  const candidates = [
-    process.env.SPPS_RENDERER,
-    join(process.env.USERPROFILE || process.env.HOME || '.', '.dsh', 'skills', 'smart-ppt-designer', 'scripts', 'render_slides.py'),
-  ].filter(Boolean)
-  for (const p of candidates) {
-    try { if (existsSync(p)) return p } catch { /* keep looking */ }
-  }
-  return null
-}
-
-/** Prefer the interpreter that has pywin32; fall back to `python`. */
-function findPython() {
-  const listed = process.env.SPPS_PYTHON
-  if (listed && existsSync(listed)) return listed
-  const local = join(process.env.LOCALAPPDATA || '', 'Programs', 'Python', 'Python311', 'python.exe')
-  if (existsSync(local)) return local
-  return 'python'
-}
-
-/**
- * Run the renderer and collect its single-line JSON answer.
- *
- * `render_slides.py` copies the deck into an ASCII temp directory first: COM's
- * Slide.Export fails outright on a path containing CJK characters, and most
- * decks on this machine live under a Chinese folder name.
- */
-function runRenderer(python, renderer, pptx, outDir, force) {
-  return new Promise((resolvePromise) => {
-    const args = [renderer, pptx, outDir]
-    if (force) args.push('--force')
-    let done = false
-    const finish = (value) => { if (!done) { done = true; resolvePromise(value) } }
-    let child
-    try {
-      child = spawn(python, args, { windowsHide: true })
-    } catch (error) {
-      return finish({ ok: false, error: 'spawn failed: ' + String(error && error.message) })
-    }
-    let out = ''
-    let err = ''
-    const timer = setTimeout(() => {
-      try { child.kill() } catch { /* already gone */ }
-      finish({ ok: false, error: 'renderer timed out after 300s' })
-    }, 300000)
-    child.stdout.on('data', (b) => { out += b.toString('utf8') })
-    child.stderr.on('data', (b) => { err += b.toString('utf8') })
-    child.on('error', (e) => {
-      clearTimeout(timer)
-      finish({ ok: false, error: 'spawn error: ' + String(e && e.message) })
-    })
-    child.on('close', () => {
-      clearTimeout(timer)
-      const line = out.trim().split(/\r?\n/).filter(Boolean).pop() || ''
-      try {
-        finish(JSON.parse(line))
-      } catch {
-        finish({ ok: false, error: (line || err || 'renderer produced no output').slice(0, 400) })
-      }
-    })
-  })
-}
+const renderPreview = createPreviewRenderer(PREVIEW_CACHE_DIR)
 
 /**
  * Render a deck's pages, then answer with the page count and the cache key the
@@ -386,30 +317,16 @@ function createPreviewHandler(admit) {
         return send(res, 415, 'unsupported', { 'Content-Type': 'text/plain; charset=utf-8' })
       }
       const abs = resolve(file)
+      let st
       try {
-        const st = await stat(abs)
+        st = await stat(abs)
         if (!st.isFile()) return send(res, 400, 'not a file', { 'Content-Type': 'text/plain; charset=utf-8' })
       } catch {
         return send(res, 404, 'file not found', { 'Content-Type': 'text/plain; charset=utf-8' })
       }
 
-      const renderer = findRenderer()
-      if (!renderer) {
-        // Say why, so the panel can show an instruction instead of an empty grid.
-        return send(res, 200, JSON.stringify({
-          ok: false, error: '找不到 render_slides.py（可用环境变量 SPPS_RENDERER 指定）',
-        }), { 'Content-Type': 'application/json; charset=utf-8' })
-      }
-
-      const key = previewKey(abs)
-      const outDir = join(PREVIEW_CACHE_DIR, key)
-      try { mkdirSync(outDir, { recursive: true }) } catch { /* created below by renderer */ }
-
-      const result = await runRenderer(findPython(), renderer, abs, outDir, force)
-      const payload = result && result.ok
-        ? { ok: true, slides: result.slides, key, cached: result.cached === true, elapsed: result.elapsed }
-        : { ok: false, error: (result && result.error) || '渲染失败' }
-      return send(res, 200, JSON.stringify(payload), {
+      const payload = await renderPreview(abs, st, force)
+      return send(res, 200, JSON.stringify(payload.ok ? { ...payload, path: abs, mtimeMs: st.mtimeMs, size: st.size } : payload), {
         'Content-Type': 'application/json; charset=utf-8',
       })
     } catch {
@@ -452,7 +369,7 @@ function createPreviewAssetHandler(admit) {
       if (!data || data.length === 0) {
         return send(res, 404, 'no page', { 'Content-Type': 'text/plain; charset=utf-8' })
       }
-      const etag = `"${key}-${name}-${data.length}"`
+      const etag = `"${createHash('sha256').update(data).digest('hex')}"`
       if (req.headers['if-none-match'] === etag) return send(res, 304, '')
       return send(res, 200, data, {
         'Content-Type': 'image/png',
@@ -595,6 +512,118 @@ function readRequestBody(req) {
   })
 }
 
+const motionRoot = fileURLToPath(new URL('./data/motion/subskills/ppt-effects/effects/', import.meta.url))
+
+function createReadHandler(admit, action) {
+  return async (req, res) => {
+    const rejection = admit?.(req)
+    if (rejection) return send(res, rejection, 'rejected')
+    if (req.method !== 'GET') return send(res, 405, 'GET only')
+    return action(req, res)
+  }
+}
+
+function xmlAttribute(tag, name) {
+  for (const [, key, double, single] of tag.matchAll(/\s([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+    if (key === name || (name === 'slideRef' && key.endsWith(':id'))) return double ?? single
+  }
+}
+
+function contrastParts(buf) {
+  const readXml = (name, max) => {
+    const entry = findEntry(buf, name)
+    return entry && readMember(buf, entry, max)?.toString('utf8')
+  }
+  const presentation = readXml('ppt/presentation.xml', 262144)
+  const relationships = readXml('ppt/_rels/presentation.xml.rels', 262144)
+  if (!presentation || !relationships) return null
+  const sizes = presentation.match(/<(?:[\w.-]+:)?sldSz\b[^>]*>/)?.[0] || ''
+  const width = Number(xmlAttribute(sizes, 'cx'))
+  const height = Number(xmlAttribute(sizes, 'cy'))
+  if (!(width > 0 && height > 0)) return null
+  const links = new Map()
+  for (const [tag] of relationships.matchAll(/<(?:[\w.-]+:)?Relationship\b[^>]*>/g)) {
+    const target = xmlAttribute(tag, 'Target')
+    const id = xmlAttribute(tag, 'Id')
+    if (id && target && xmlAttribute(tag, 'Type')?.endsWith('/slide')) {
+      const path = posix.normalize(target.startsWith('/') ? target.slice(1) : 'ppt/' + target)
+      if (/^ppt\/slides\/[A-Za-z0-9._-]+\.xml$/.test(path)) links.set(id, path)
+    }
+  }
+  const order = [...presentation.matchAll(/<(?:[\w.-]+:)?sldId\b[^>]*>/g)]
+    .map(([tag]) => links.get(xmlAttribute(tag, 'slideRef')))
+  if (!order.length || order.some(path => !path)) return null
+  let budget = 4 * 1024 * 1024
+  const slides = order.slice(0, 60).map((path, index) => {
+    const xml = budget > 0 && readXml(path, Math.min(budget, 393216))
+    if (xml) budget -= Buffer.byteLength(xml)
+    return { page: index + 1, xml: xml || null }
+  })
+  return { width, height, total: order.length, slides }
+}
+
+function createContrastHandler(admit) {
+  const headers = { 'Content-Type': 'application/json; charset=utf-8' }
+  return async (req, res) => {
+    const rejection = admit?.(req)
+    if (rejection) return send(res, rejection, 'rejected')
+    if (req.method !== 'POST') return send(res, 405, 'POST only')
+    try {
+      const { path, key } = JSON.parse(await readRequestBody(req))
+      if (typeof path !== 'string' || !ALLOWED_EXT.has(extname(path).toLowerCase())) throw new Error()
+      const file = resolve(path)
+      const metadata = await stat(file)
+      if (!metadata.isFile() || metadata.size > 200 * 1024 * 1024 || key !== previewKey(file, metadata)) throw new Error()
+      const data = contrastParts(await readFile(file))
+      if (!data) throw new Error()
+      return send(res, 200, JSON.stringify({ ok: true, ...data }), headers)
+    } catch {
+      return send(res, 422, JSON.stringify({ ok: false, error: '无法匹配当前稿件和预览。请重新渲染，并检查文件是否超过 200 MB。' }), headers)
+    }
+  }
+}
+
+async function sendReport(req, res) {
+  const headers = { 'Content-Type': 'application/json; charset=utf-8' }
+  try {
+    const deck = new URL(req.url ?? '/', 'http://localhost').searchParams.get('deck') || undefined
+    const workspace = resolve(deckRoots()[0])
+    const report = await latestReport(workspace, deck)
+    const revisionScript = fileURLToPath(new URL('./runtime/replace_slide.py', import.meta.url))
+    return send(res, 200, JSON.stringify({ ok: true, report, workspace, revisionScript }), headers)
+  } catch {
+    return send(res, 422, JSON.stringify({ ok: false, error: '检测报告无法读取。请重新生成 check_report.json 或 check_report.md。' }), headers)
+  }
+}
+
+async function sendMotionPreview(req, res) {
+  const id = new URL(req.url ?? '/', 'http://localhost').searchParams.get('id') || ''
+  const number = id.match(/^效果([1-9]|1[0-9]|2[0-2])$/)?.[1]
+  if (!number && id !== '学术导航0') return send(res, 404, '')
+  try {
+    const dir = number ? (await readdir(motionRoot))
+      .find(name => name.startsWith(number.padStart(3, '0') + '_')) : join('academic', id)
+    if (!dir) return send(res, 404, '')
+    const base = join(motionRoot, dir)
+    const existing = await readdir(join(base, 'preview')).catch(() => [])
+    const preferred = { '18': 'p03.png', '19': '抠图版-p09.png', '22': 'p19.png', '学术导航0': '学术蓝_p09.png' }
+    const first = preferred[number || id]
+    const image = existing.includes(first) ? first : existing.sort().find(name => /\.png$/i.test(name))
+    if (image) return send(res, 200, await readFile(join(base, 'preview', image)), {
+      'Content-Type': 'image/png', 'Cache-Control': 'private, max-age=86400',
+    })
+    const references = (await readdir(join(base, 'reference')).catch(() => []))
+      .filter(name => /\.pptx$/i.test(name)).sort((a, b) => a.length - b.length)
+    for (const name of references) {
+      const thumbnail = await readThumbnail(join(base, 'reference', name)).catch(() => null)
+      if (thumbnail) return send(res, 200, thumbnail, {
+        'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=86400',
+      })
+    }
+  } catch { /* the optional preview is unavailable */ }
+  return send(res, 404, '')
+}
+
 export function apply(ctx) {
   // `webServer` is optional: a headless host has no browser to serve. Access it
   // through reflect.get because a bare property read on an un-injected key
@@ -616,6 +645,9 @@ export function apply(ctx) {
   const previewHandler = createPreviewHandler(admit)
   const previewAssetHandler = createPreviewAssetHandler(admit)
   const decksHandler = createDecksHandler(admit)
+  const registerReport = () => webServer.register({ kind: 'prefix', path: '/smart-ppt-studio/check-report', handler: createReadHandler(admit, sendReport) })
+  const registerContrast = () => webServer.register({ kind: 'prefix', path: '/smart-ppt-studio/title-contrast', handler: createContrastHandler(admit) })
+  const registerMotion = () => webServer.register({ kind: 'prefix', path: '/smart-ppt-studio/motion-frame', handler: createReadHandler(admit, sendMotionPreview) })
   const register = () => webServer.register({ kind: 'prefix', path: ROUTE, handler })
   const registerProbe = () => webServer.register({ kind: 'prefix', path: PROBE_ROUTE, handler: probeHandler })
   // Order matters: '/smart-ppt-studio/preview' is a prefix of
@@ -630,8 +662,11 @@ export function apply(ctx) {
   if (typeof ctx.effect === 'function') {
     ctx.effect(register, 'smart-ppt-studio: template thumbnail route')
     ctx.effect(registerProbe, 'smart-ppt-studio: template availability probe')
-    ctx.effect(registerPreview, 'smart-ppt-studio: page preview render route')
     ctx.effect(registerPreviewAsset, 'smart-ppt-studio: page preview image route')
+    ctx.effect(registerPreview, 'smart-ppt-studio: page preview render route')
+    ctx.effect(registerReport, 'smart-ppt-studio: read layout report')
+    ctx.effect(registerContrast, 'smart-ppt-studio: title contrast metadata')
+    ctx.effect(registerMotion, 'smart-ppt-studio: motion frames')
     ctx.effect(registerDecks, 'smart-ppt-studio: deck discovery route')
   } else {
     register()
@@ -639,5 +674,8 @@ export function apply(ctx) {
     registerPreview()
     registerPreviewAsset()
     registerDecks()
+    registerReport()
+    registerMotion()
+    registerContrast()
   }
 }

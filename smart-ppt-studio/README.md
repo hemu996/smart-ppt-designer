@@ -1,72 +1,38 @@
-# Smart PPT Studio（PPT 设计台）
+# Smart PPT Studio 1.12.0
 
-A DSH plugin that gives the legacy **smart-ppt-designer** skill package a real
-left-sidebar entry in the Harness Web UI.
+DeepSeek Harness 的 PPT 设计台。查看风格和模板、预览稿件、检查排版报告并选择动效。制作可编辑 PPTX 时，在对话中使用配套 smart-ppt-designer 9.0.8 技能。
 
-## What it does
+## 安装
 
-- Adds a **PPT 设计台** row to `sidebar.panellist` and a matching keyed `main`
-  panel, so the studio is one click away from the sidebar.
-- Embeds the legacy package's `assets/style-index.json` (19 visual systems:
-  5 built-in + 14 extracted from reference decks) as a searchable style browser
-  with light/dark and built-in/extracted filters.
-- Surfaces the legacy spec's **28 hard red lines**, **13-step workflow** and
-  **standard scripts** as quick-reference tabs.
-- Composes a generation prompt that carries the selected visual system and a
-  written `style_rationale`, then calls the `smart-ppt-designer` skill. This is
-  what "结合旧版" means: it does not reimplement PPTX generation, it drives the
-  old skill through its own contracts.
+在 DeepSeek Harness 的插件管理器里选择添加插件，输入本地 .tgz 的绝对路径。使用命令行时，在下载目录运行：
 
-## v1.5.0 — Premium refresh
+    dsh plugin --profile web add ./smart-ppt-studio-1.12.0.tgz
 
-The sidebar UI was upgraded to a higher-end design language while keeping every
-feature intact.
+## 逐页生成和单页修订
 
-- **Visual overhaul** — brand mark + gradient title, hairline divider, card
-  hover lift / shadow, refined chips, buttons and detail panel. All colors use
-  `--dsw-alias-*` theme tokens, so the panel follows the system light/dark mode
-  automatically (no dark-background by default, per the bright-background
-  preference).
-- **Favorites** — star any style or template card; the set persists to
-  `localStorage` (`spps.favorites.v1`) and a pinned banner summarizes the count.
-  No server, no telemetry.
-- **Send to conversation** — the prompt panel now has two actions: "发送到对话"
-  (best-effort: fills the current DSH composer input via
-  `[data-composer-card]` and dispatches an `input` event; fails open to clipboard
-  copy if the composer is not found) and "复制生成指令" (clipboard copy).
-- Data is still read-only: the plugin only browses, checks and composes prompts;
-  it never writes back to the skill package.
+1. 在「逐页大纲」填写稿件标题、听众与目标，以及每页的标题和结论。可导入已有大纲 JSON，或从「叙事框架」添加章节。确认后先把代表页指令填入会话。生成样张后，在工作台加载并核对封面、常规内容和数据／证据页，确认后再提交全稿指令。
+2. 技能按原生生成流程出稿。每份稿件使用独立目录，保存 deck.pptx、plan.json、检测报告和关联清单。
+3. 从页面预览打开对应体检。点有页码的条目旁边的「只修这一页」，编辑修改要求后填入会话。
+4. 技能用原候选方案临时重建，再运行本包的 runtime/replace_slide.py 把目标页写入原稿副本，并对副本重新生成检测报告。
+5. 用预览和体检打开修订稿。原稿和原计划继续保留。
 
-## Source of the embedded data
+关联清单 spps-project.json 与稿件和计划放在同一目录。文件名须是同目录文件名，候选方案填写实际使用的字母。
 
-`data/styles.json` is a lossless compact copy of the `style-index.json` inside
-yesterday's `smart-ppt-designer.zip` (v5.6). The rules, workflow and command
-text are transcribed from that package's `SKILL.md`. Nothing is written back to
-the skill package.
+    {"schema":"spps-project/v1","deck":"deck.pptx","plan":"plan.json","candidate":"A"}
 
-## Layout
+单页修订适用于带原始计划的 smart-ppt-designer 原生构建稿。涉及调整整份母版、改变页数或改动多页时，请使用常规出稿流程。对于结构不兼容的稿件，替换脚本会停止并给出原因。
 
-```
-smart-ppt-studio/
-├── package.json          bundle manifest, Client module and display exports
-├── cordis.patch.yml      inserts the plugin row
-├── index.js              Host half (anchor only)
-├── client.js             Client half: sidebar row + main panel + embedded data
-├── data/styles.json      18-style library copy
-├── locale/en.json        Plugin Manager metadata + English UI dictionary
-├── locale/zh.json        Plugin Manager metadata + Chinese UI dictionary
-├── icon.svg              original artwork
-└── README.md
-```
+## 《药安管家》视觉基准
 
-## Design notes
+样张采用墨绿导航、暖白底与少量哑金，追求明确主视觉和有结构的高密度。工作台显示实际对象数。第 2–15 页的参考对象数为 71–114，中位数约 88。以信息模块和证据组织元素，避免凑数。原始参考稿及其图片、个人信息不随安装包分发。
 
-- The Client module registers a lazy factory whose id equals the package name,
-  resolving React from the browser module table. No Harness Client UI package is
-  imported as a module.
-- All containers, borders, labels and controls use `--dsw-alias-*` theme tokens;
-  the only literal colors are the style swatches (artwork/data) and the icon.
-- Resources (locale dictionaries, slot registrations) are registered inside
-  `apply` and disposed on unload.
-- The panel is a pure view: switching tabs, filtering and copying a prompt are
-  user-only interactions, so no agent tool is exposed for them.
+体检中的「检查渲染后标题对比度」使用当前稿件真实预览和原生文字信息。低于 3:1 的可测标题提示人工复核，提示可定位到对应页。该估算面向原生、显式单色文字。书法图片、多色和继承颜色需目视检查。单次最多处理前 60 页，未检查的页体现在覆盖率里。
+
+## 使用流程
+
+1. 在「风格库」「叙事框架」整理详细要求。已有 PPTX 时，可以导入并在会话中附上原件，使用模板填充。
+2. 用配套技能生成 PPTX。预览需 LibreOffice 和 Poppler。Windows 也可通过桌面 PowerPoint、Python 和 pywin32 预览。
+3. 运行技能的排版检测器，将 check_report.json 或 check_report.md 留在工作区。从预览进入「查看这份稿件的体检」，然后在报告条目里打开对应页。报告早于稿件时会显示提示。
+4. 查看动效参考帧和徽标，再决定应用方式。内置 22 个编号效果和 1 个学术导航卡，卡片包含 4 个一键注入、11 个基础版和 8 个需生成。
+
+模板目录附参考图和元数据。目录里的模板原件由使用者提供，动效参考件随包分发。

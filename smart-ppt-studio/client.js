@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/smart-ppt-studio',
+  id: 'smart-ppt-studio',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -12,7 +12,7 @@ window.__ModuleLoader__.load({
     const EN = {"meta.title":"PPT Studio","meta.description":"Brings smart-ppt-designer 9.0.8 into the left sidebar: browse 19 visual systems, check 29 red lines and the 13-step workflow; pick a style, or follow one of 95 user templates.","nav":"PPT Studio","title":"PPT Studio","subtitle":"smart-ppt-designer 9.0.8 · Style library and workbench","tab.styles":"Styles","tab.rules":"Red lines","tab.workflow":"Workflow","tab.commands":"Scripts","tab.effects":"Motion recipes","tab.templates":"Template fill","templates.count":"95 user templates · 95 available locally · free generation by default","templates.hint":"Already have a layout you like? Pick one and we will only replace text/data/images, keeping the master and layout.","templates.mode.free":"Free generation (pick a style)","templates.mode.fill":"Template fill (follow a template)","templates.modeHint":"Ask before generating; free generation is the default.","templates.search":"Search template name / style tag / keyword","templates.available":"available","templates.missing":"source missing","templates.bundledOnly":"no template files bundled","templates.emptyBundled":"The template library ships empty: the repository carries the catalog, not the .pptx files. Use Import template to pick a deck on this machine, or choose free generation instead.","templates.importHint":"An imported deck gets its cover thumbnail extracted automatically.","templates.getLibrary":"Bring your own templates","templates.getLibrarySize":"No template files ship with this repository. The author uses 95 personally purchased decks (about 6.2 GB) for study only and does not redistribute them.","templates.getLibraryBtn":"Contact the author","templates.getLibraryNote":"Buy or prepare your own decks, then use Import template to pick a .pptx.","digest.title":"Deck outline","digest.pages":"pages","digest.photoPages":"with images","digest.avgChars":"chars/page","digest.outline":"Structure","digest.data":"What you will need","digest.colors":"Theme colours","digest.truncated":"(over 60 pages; first 60 parsed)","digest.deep":"Run an AI analysis of the structure on import (uses tokens, off by default)","templates.import":"Import template","templates.importNoThumb":"This PPT has no embedded cover thumbnail; preview unavailable (build still works)","templates.importFail":"Import failed: ","templates.importStoreErr":"Local storage is full; import not saved (clear browser data and retry)","templates.pages":"Pages","templates.aspect":"Aspect","templates.tags":"Style tags","templates.fonts":"Theme fonts","templates.colors":"Theme colors","templates.pick":"Build with this template","templates.none":"No template — free generation","templates.preview":"Prompt preview","templates.selectHint":"Select a template to see pages/style/palette, then compose the prompt","templates.empty":"No matching template; try a shorter keyword.","templates.path":"Source","templates.coverAsk":"Cover font: keep original / upgrade to AI calligraphy (asked at build time)","effects.count":"18 motion recipes (incl. academic mode) · off by default, pick one when building a deck","effects.hint":"Pick one (or 'None, standard build'). Since v9.0.7 all 15 fit the normal build: overlay mode adds motion after the main chain, no pipeline switch, no extra pages, page count irrelevant.","effects.pick":"Build with this","effects.none":"None — standard build","effects.pics":"Images","effects.pages":"Pages","effects.req":"Material requirements","effects.variant":"Variants","effects.tier":"Premium","effects.goal":"Goal: a more premium deck — complex, single-morph effects first. You choose; ★ is a hint, not a default.","effects.integration":"Integration","search.placeholder":"Search styles by name or keyword, e.g. heritage, medical, tech","filter.all":"All","filter.light":"Light","filter.dark":"Dark","filter.builtin":"Built-in","filter.extracted":"From references","styles.count":"19 visual systems · no default style","select.hint":"Select a style card to see its palette and binding","style.system":"Visual system","style.mode":"Mode","style.source":"Source","style.confidence":"Confidence","style.keywords":"Keywords","style.palette":"Palette","style.rationale":"Style rationale","style.card":"Style card","style.originals":"Source decks","style.noDefault":"Red line 19: no default style. A style_rationale is mandatory; when undecided, ask the user. Scripts never fall back to a default.","action.copy":"Copy generation prompt","action.copied":"Copied — paste it into the conversation","action.copyFailed":"Copy failed; select the text below manually","prompt.title":"Prompt preview","prompt.hint":"This prompt carries your chosen style and rationale to the smart-ppt-designer skill.","rules.title":"Hard boundaries (red lines)","workflow.title":"13-step workflow (spec v9.0.8)","commands.title":"Standard scripts","commands.hint":"Run from the skill package root; image generation degrades to free photo libraries, then a solid background.","commands.motifHint":"Visual motifs (pick 3–5 per deck: 1 primary + 2–4 secondary; see references/visual-motifs.md)","about.title":"About this plugin","about.body":"Data comes from the installed smart-ppt-designer 9.0.8: style-index.json and SKILL.md are read live. This plugin only browses, checks and composes prompts; it does not modify the skill package or replace the generation pipeline.","styles.empty":"No matching style; try a shorter keyword.","style.filesUnit":"files","style.darkWarn":"You previously preferred bright, non-dark backgrounds; confirm before using a dark system.","rule.1":"❌ 禁止 HTML 转 PPTX，只用 PptxGenJS 原生对象","rule.2":"❌ 禁止图表用图片贴，必须原生 Chart 且带数据源（可编辑数据）","rule.3":"❌ 禁止表格用形状拼，必须原生 Table","rule.4":"❌ 禁止用 PowerPoint COM 自动修复排版（只检测、只报告）","rule.5":"❌ 禁止模型自由选字体/配色，必须取自视觉系统","rule.6":"❌ 禁止每页都生图，生图 3–5 张/份","rule.7":"❌ 禁止自实现生图，必须调用 DSH 已挂载的生图插件","rule.8":"❌ 禁止引入云知识库/向量库，全部本机文件","rule.9":"❌ 禁止用 PptxGenJS 硬做烫金/发光/渐变文字，统一用生图 PNG","rule.10":"✅ 核心内容必须原生可编辑（正文、图表、表格）","rule.11":"✅ 多图层堆叠：每页元素必须声明 `z_index`，按背景→装饰→内容→标题四层绘制，装饰不得遮挡文字","rule.12":"✅ 章节导航可用且可关（用户口径，v9.0）：制作前先问\"要不要章节导航\"——`design_brief.navigation_enabled` 布尔总开关，**包级默认 `false`（关闭）、计划级缺省即关闭，要开必须显式写 `true`**；`false` 即全篇不画（含母版侧栏底板）；要画按 `navigation_scope`（`full` / `sparse` **默认**：只画每章首个内容页 / `none`），逐页 `slides[].show_navigation` 优先级最高；章节过渡页不画（左侧留给 `section-rail` 装饰轨道）","rule.13":"✅ 必须基于统一视觉系统，整份配色/字体/装饰一致","rule.14":"✅ 每页必须有讲者备注","rule.15":"✅ 缺图补齐（用户 2026-11-08 指定）：**先复用本稿既有图 → 再 AI 按本页主题补图（须符合主题、融入风格、不突兀）→ 免费图库 → 纯色背景兜底**；补图后须与相邻页并排目检，交付说明留痕。不阻塞流程，但\"缺图→纯色\"不再是默认答案","rule.16":"✅ 字体层级统一：整份字号梯度严格按 H1–H4 / Body / Caption / Metric 规范，不能随意变","rule.17":"✅ 每页一个视觉焦点：核心主张/核心数据最突出，其他元素作辅助","rule.18":"✅ 图标风格统一：整份只用一种图标风格（本包为面性），不得线性/面性混搭，尺寸一致、颜色取辅助色","rule.19":"❌ 高级耀眼版禁止\"素\"：禁止大面积白/灰背景、禁止低饱和度色、禁止每页元素少于 6 个（简洁/极简版不受此约束）","rule.20":"❌ 高级耀眼版禁止\"极简\"：不能因为模型偏好就自动简化，必须按硬指标填满元素（简洁/极简版是用户主动选择，不受此约束）","rule.21":"❌ 禁止短剧式标题：标题不得文学化、情绪化（如“我最怕的不是计划不够漂亮”），必须是正式、结论式的汇报表达；党建/政务类项目的正式政治表达（如「凝心聚力促振兴」）属规范表达，不算短剧金句；判据与正反例见 `references/narrative.md`","rule.22":"❌ 正文禁止「AI 味」：正文不得像小红书文案 / 小说 / 短剧台词（断句太碎、口语化、每段结尾升华），要正式、朴实、像正经的项目汇报；「赋能 / 打造 / 构建 / 引领」在党建 / 政务 / 乡村振兴类项目中属正式政治语言，可正常使用，科技 / 商业类项目避免空泛使用；党建 / 政务 / 乡村振兴类项目的正常结尾升华属规范表达，商业 / 科技类才判为空泛升华；判据与正反例见 `references/narrative.md`","rule.23":"✅ 装饰组只做版面框架：只占页边距、包成真实 `<p:grpSp>` 组、`z_index` 锁 10–19、内容页 2–3 组且不进内容安全区；装饰组不计入点缀型装饰占比口径（红线 19/20）","rule.24":"✅ 组件复用必须定义在计划级 `components` 并跨页引用，落地为真实 `<p:grpSp>` 组；关键结构（卡片区、编号块、图例条）不得逐页重画","rule.25":"✅ 超大字号层级：封面 / 目录 / 章节过渡 / 结尾页标题走 `fonts.display_size`（120–287pt，耀眼版 ≥187pt），整份字号跨度 ≥5.7×；内页标题仍守 20–24pt 不放宽","rule.26":"✅ 页面构图两硬约束（用户指定）：每页至少 1 个非装饰元素面积 ≥ 页面 1/3；每页至少 2 个元素前后叠压（z_index 不同且几何重叠 >0.15in²）。第 3 条「错落感」经确认不启用","rule.27":"✅ 去 AI 感与对齐纪律：手工感装饰（手绘线条/印章/便签/纸胶带/手绘箭头，一份稿 ≤4 处）+ 卡片差异化（同页 ≥2 种形态、大小分级、左上角序号）+ 标题可用 `runs` 放大 1–2 个关键字（≥1.4×）；**倾斜仅限贴纸类装饰 ≤12°**，正文/卡片/图片/图表/框架装饰/背板一律水平垂直对齐，破局感靠\"1 个元素超出卡片边框 0.1–0.3in\"实现","rule.28":"✅ **封面强制 AI 书法体**（用户 2026-11-08 指定，不可关闭、不可降级）：封面主标必须且只能是 **AI 生成的书法 PNG**（透明底），不得用系统字体文本框冒充；仅该主标为图片，封面其余文字仍须原生可编辑。配置 `config.cover_title.enforced=true` / `allow_fallback_to_text=false`；缺图或仍有系统字主标时 `validate_plan.py` 报 **error**、`build_pptx.js` **抛错退出**，不产出残稿。提示词见 `assets/calligraphy-prompt.md`，**亮底禁用金色**（WCAG 1.38），改用深靛蓝 #1A3A5C 或墨褐 #1F1B16。","rule.29":"✅ **AI 生图前置质检（用户 2026-11-13 指定，开工前必跑，跳过即返工）**：任何 AI 生图前，先调一次 `image_generate` 验证能力可用（能调用、返回真实绝对路径、确认尺寸/参考图参数）；不可用就先向用户反馈，退回模板原生元素或用户实拍，不硬造。**禁止先写提示词**——先读原元素（是什么部件、在哪个 part、坐标尺寸、周围底色/装饰/光效/材质/装饰母题），把主色 hex、材质、构图、`no text/no letters/no watermark` 写进提示词，尺寸匹配原元素比例。生成后必须肉眼质检（同色系、材质协调、无乱码、留白够、缩放清晰、插入不盖导航等不可动元素），任一条不过就重生成，不许将就。禁止用 PIL 画文字条冒充设计。完整流程见 `references/ai-image-gate.md`","step.1":"材料解析        → 提炼核心论点 + 关键数据（含口径）","step.2":"叙事结构规划    → 金字塔：结论先行 → 3–5 个理由 → 证据；每页 45–60 秒","step.3":"设计规范确认    → 视觉系统 / 密度模式（简洁版 或 高级耀眼版）/ 时长 / 受众 / 导航方式与开关（要不要） / 预算","step.4":"确定视觉系统    → find_style.py 按内容检索选定（不设默认）；无命中读参考稿推导或先问用户，写明 style_rationale","step.5":"检索布局模板 + 设计卡片 + 图表类型（按数据语义匹配，含反例核对）","step.6":"生成双候选页面计划（每页布局、配图、导航高亮章节、元素 z_index 分层、行动标题、装饰组与组件引用）","step.7":"validate_plan.py 校验","step.8":"样张确认        → 先只出 1 页封面样张交用户确认（不满意最多调 3 次），确认后才批量生成","step.9":"素材生成        → **先跑 AI 生图前置质检（红线 29：能力可用？读原元素再写提示词？生成后肉眼质检？插入前算叠压？）**；封面/章节生图、特效素材、内容插图/图标","step.10":"build_pptx.js 构建（母版 + 导航 + 原生对象 + 视觉系统 + 备注 + 按 z_index 分层绘制）","step.11":"detect_layout.py 检测 + score_deck.py 自我评分（<75 分重写最弱 1–2 页（默认 2），最多 2 轮；另出评委审核四维度）","step.12":"人工终审（严重错误→写 fail_case 回第 6 步；配图不满意→单独重生成；微调→经验回写卡片）","step.13":"回写知识库（fail_cases / 卡片 / 个人风格库）","cmd.1":"python scripts/parse_source.py --input 材料.pdf --out output/source.md","cmd.2":"python scripts/find_asset.py <关键词…>","cmd.3":"python scripts/find_style.py 红金 乡村振兴          # 或 --list / --mode dark","cmd.4":"python scripts/extract_style.py assets/templates/references/xxx.pptx --name ref-xxx","cmd.5":"python scripts/analyze_reference.py","cmd.6":"python scripts/list_effects.py                 # 人读 15 行表","cmd.7":"python scripts/list_effects.py --json         # 机读，侧边栏用","cmd.8":"python scripts/list_effects.py --id 效果9     # 单条详情","cmd.9":"python scripts/apply_motion.py --in output/deck.pptx --out output/final.pptx --recipe 效果5","cmd.10":"python scripts/apply_motion.py --in output/final.pptx --verify","cmd.11":"python scripts/apply_motion.py --in output/deck.pptx --restore   # 回退","cmd.12":"python scripts/apply_effect_unit.py --list","cmd.13":"python scripts/apply_effect_unit.py --in output/deck.pptx --out output/final.pptx --effect 效果7","cmd.14":"python scripts/check_assets.py","cmd.15":"python scripts/build_animation_library.py","cmd.16":"python scripts/index_user_templates.py","cmd.17":"python scripts/build_layout_library.py            # 生成常见布局特征库","cmd.18":"python scripts/check_layout_similarity.py --plan output/plan.json --candidate A --strict","cmd.19":"python scripts/find_asset.py --kind ppt_asset 传承人","cmd.20":"python scripts/find_asset.py --kind ppt_asset 乡村振兴","cmd.21":"python scripts/validate_plan.py output/plan.json --knowledge knowledge","cmd.22":"node scripts/generate_images.js --plan output/plan.json --candidate A --emit output/image_requests.json","cmd.23":"node scripts/generate_images.js --plan output/plan.json --candidate A --fill output/images","cmd.24":"node scripts/generate_effects.js --plan output/plan.json --candidate A --emit output/effect_requests.json","cmd.25":"node scripts/generate_effects.js --plan output/plan.json --candidate A --fill output/effects","cmd.26":"node scripts/search_photos.js --plan output/plan.json --candidate A --fill output/photos","cmd.27":"node scripts/build_pptx.js --plan output/plan.json --candidate A --out output/deck.pptx","cmd.28":"python scripts/detect_layout.py output/deck.pptx --config assets/config.json --out output/check_report.md","cmd.29":"python scripts/score_deck.py --plan output/plan.json --candidate A --deck output/deck.pptx","cmd.30":"python scripts/adapt_effect_template.py","cmd.31":"python scripts/baseline_gate.py","cmd.32":"python scripts/overlay_anim_on_original.py","meta":{"title":"PPT Studio","description":"smart-ppt-designer 9.0.8: 19 visual systems, 29 red lines, 13-step workflow, 32 commands, 15 animation recipes, 95 templates, preference-aware prompt builder."},"tab.preview":"Preview","tab.story":"Storyline","preview.title":"Recent decks","preview.hint":"Lists .pptx files in the workspace, newest first. Render one to see every page and spot what needs a tweak.","preview.render":"Render","preview.rerender":"Re-render","preview.rendering":"Rendering…","preview.empty":"No .pptx found in the workspace yet.","preview.failed":"Render failed","preview.pageCount":"{n} pages","preview.cached":"from cache","preview.elapsed":"{s}s","preview.noRenderer":"Renderer script not found","preview.needOffice":"Requires PowerPoint installed on this machine","preview.clickToZoom":"Click to enlarge","preview.modified":"modified","story.title":"Competition storyline","story.hint":"Organise by four acts, then fill each page's outline. Generates a prompt with speaker notes.","story.act.goal":"Goal","story.act.must":"Must include","story.act.avoid":"Avoid","story.act.transition":"Transition","story.notes":"Speaker-note frame","story.notes.opening":"Opening line","story.notes.evidence":"Evidence","story.notes.transition":"Transition","story.notes.qa":"Likely question","story.send":"Generate prompt with storyline and notes","preview.scanning":"Scanning decks…","preview.rescan":"Rescan","preview.manualHint":"Or paste a full .pptx path and press Enter","preview.manualAdd":"Add","preview.scanFailed":"Scan failed","effects.injectFull":"Ready to inject","effects.injectBasic":"Basic (morph only)","effects.injectGenerate":"Needs generation","effects.recommend":"Why"};
 
     const CSS = `
-.spps-root{box-sizing:border-box;height:100%;overflow:auto;padding:26px 30px 48px;position:relative;isolation:isolate;background:radial-gradient(125% 82% at 10% -10%,color-mix(in oklab,var(--dsw-alias-bg-base) 90%,var(--dsw-alias-brand-primary)) 0%,transparent 60%),radial-gradient(110% 78% at 94% 2%,color-mix(in oklab,var(--dsw-alias-bg-base) 93%,var(--dsw-alias-state-success-primary,#3aa675)) 0%,transparent 56%),radial-gradient(130% 92% at 50% 110%,color-mix(in oklab,var(--dsw-alias-bg-base) 88%,var(--dsw-alias-state-info-primary,#4a7ee8)) 0%,transparent 62%),linear-gradient(180deg,var(--dsw-alias-bg-base) 0%,var(--dsw-alias-bg-base) 58%,var(--dsw-alias-bg-layer-1) 100%);color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.62}.spps-root::after{content:'';position:fixed;left:-8%;right:-8%;top:-10%;height:62vh;z-index:-1;pointer-events:none;background:radial-gradient(44% 56% at 20% 40%,color-mix(in oklab,transparent 86%,var(--dsw-alias-brand-primary)) 0%,transparent 72%),radial-gradient(40% 50% at 76% 32%,color-mix(in oklab,transparent 88%,var(--dsw-alias-state-info-primary,#4a7ee8)) 0%,transparent 74%);filter:blur(44px) saturate(108%);opacity:.42;will-change:transform;animation:spps-aurora 52s cubic-bezier(.45,.05,.55,.95) infinite alternate}@keyframes spps-aurora{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}50%{transform:translate3d(1.8%,1.6%,0) scale(1.05)}100%{transform:translate3d(-0.8%,0.8%,0) scale(1.02)}}@media (prefers-reduced-motion: reduce){.spps-root::after{animation:none;transform:none;opacity:.3}}
+.spps-root{box-sizing:border-box;height:100%;overflow:auto;padding:clamp(14px,3vw,30px);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.62}
 .spps-root *{box-sizing:border-box}
 .spps-root::before{content:"";position:sticky;top:0;display:block;height:0}
 .spps-head{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:18px}
@@ -54,9 +54,9 @@ window.__ModuleLoader__.load({
   border:0;background:transparent;padding:0;cursor:pointer;font:inherit;color:inherit;
   transition:transform 160ms ease}
 .spps-thumb{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;
-  border:1px solid rgba(16,24,40,.10);display:flex;align-items:flex-end;
+  border:1px solid var(--dsw-alias-border-l1);display:flex;align-items:flex-end;
   padding:0 11% 12%;
-  box-shadow:0 1px 2px rgba(16,24,40,.07);
+  box-shadow:0 1px 2px var(--dsw-alias-shadow-1);
   transition:box-shadow 160ms ease,border-color 160ms ease}
 .spps-thumb-inner{position:relative;width:100%;display:flex;flex-direction:column;gap:0}
 .spps-thumb-text{font-size:10.5px;line-height:1.3;font-weight:700;letter-spacing:.1px;
@@ -66,9 +66,9 @@ window.__ModuleLoader__.load({
 .spps-thumb-dots{display:flex;gap:3px;align-items:center}
 .spps-thumb-dots i{display:block;width:5px;height:5px;border-radius:50%;opacity:.7}
 .spps-card:hover{transform:translateY(-2px)}
-.spps-card:hover .spps-thumb{border-color:var(--dsw-alias-border-l3);box-shadow:0 6px 16px rgba(16,24,40,.13)}
+.spps-card:hover .spps-thumb{border-color:var(--dsw-alias-border-l3);box-shadow:0 6px 16px var(--dsw-alias-shadow-1)}
 .spps-card[data-active="true"] .spps-thumb{border-color:var(--dsw-alias-brand-primary);
-  box-shadow:0 0 0 2px var(--dsw-alias-brand-primary),0 6px 16px rgba(16,24,40,.13)}
+  box-shadow:0 0 0 2px var(--dsw-alias-brand-primary),0 6px 16px var(--dsw-alias-shadow-1)}
 .spps-card-meta{padding:8px 2px 0}
 
 .spps-card-id{font-size:10px;color:var(--dsw-alias-label-tertiary);margin-top:1px;
@@ -79,12 +79,12 @@ window.__ModuleLoader__.load({
 .spps-badge[data-kind="dark"]{opacity:.9}
 .spps-card-fav{position:absolute;top:7px;right:7px;width:20px;height:20px;padding:0;margin:0;
   display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;
-  border-radius:5px;border:0;cursor:pointer;color:#fff;background:rgba(16,24,40,.38);
+  border-radius:5px;border:0;cursor:pointer;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);
   opacity:0;transition:opacity 140ms ease,background 140ms ease;z-index:3;
   appearance:none;font-family:inherit}
-.spps-card-wrap:hover .spps-card-fav{opacity:1}
-.spps-card-fav[data-on="true"]{opacity:1;color:#FFC94A;background:rgba(16,24,40,.5)}
-.spps-card-fav:hover{background:rgba(16,24,40,.62)}
+.spps-tpl-wrap:hover .spps-card-fav,.spps-card-wrap:hover .spps-card-fav{opacity:1}
+.spps-card-fav[data-on="true"]{opacity:1;color:var(--dsw-alias-state-warning-primary);background:var(--dsw-alias-bg-layer-1)}
+.spps-card-fav:hover{background:var(--dsw-alias-interactive-bg-hover)}
 .spps-card-fav:focus-visible{opacity:1;outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
 .spps-detail{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);padding:16px 18px;
   box-shadow:0 8px 24px var(--dsw-alias-shadow-1)}
@@ -111,7 +111,7 @@ window.__ModuleLoader__.load({
 .spps-btn-import{height:30px;padding:0 14px;margin-top:0;border:1px solid var(--dsw-alias-brand-primary);border-radius:999px;
   background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary-inverted);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
 .spps-btn-import:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.spps-import-err{border-color:var(--dsw-alias-state-danger-primary,#e5484d);color:var(--dsw-alias-state-danger-primary,#e5484d)}.spps-tpl-blank{display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin-bottom:10px;border:1px dashed var(--dsw-alias-border-secondary,#c8ccd4);border-radius:10px;background:var(--dsw-alias-bg-secondary,rgba(127,127,127,.06));color:var(--dsw-alias-label-secondary,#6b7280);font-size:12px;line-height:1.55}.spps-tpl-blank strong{color:var(--dsw-alias-label-primary,#111);font-size:13px;font-weight:650}.spps-tpl-blank-hint{font-size:11px;opacity:.85}.spps-tpl-lib{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--dsw-alias-border-secondary,#e5e7eb)}.spps-tpl-lib-label{flex:1 1 100%;font-size:11px;line-height:1.5}.spps-tpl-lib-btn{display:inline-block;padding:5px 12px;border-radius:7px;font-size:12px;font-weight:650;text-decoration:none;background:var(--dsw-alias-brand-primary,#2f6ff5);color:var(--dsw-alias-label-primary-inverted,#fff)}.spps-tpl-lib-btn:hover{filter:brightness(1.08)}.spps-tpl-lib-btn-off{background:var(--dsw-alias-bg-secondary,#e9ecf1);color:var(--dsw-alias-label-secondary,#6b7280);cursor:default;filter:none}.spps-tpl-lib-btn-off:hover{filter:none}.spps-tpl-lib-note{flex:1 1 100%;font-size:11px;opacity:.8;line-height:1.5}.spps-digest{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px;padding:12px 14px;border:1px solid var(--dsw-alias-border-secondary,#e5e7eb);border-radius:10px;background:color-mix(in oklab,var(--dsw-alias-bg-layer-1) 82%,transparent)}.spps-digest-head{font-size:12px;font-weight:700;letter-spacing:.02em}.spps-digest-row{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:11px;line-height:1.6}.spps-digest-row b{font-size:14px;font-variant-numeric:tabular-nums}.spps-digest-row i{opacity:.4;font-style:normal;margin:0 2px}.spps-digest-label{font-size:11px;opacity:.65}.spps-digest-flow{display:flex;flex-wrap:wrap;gap:4px}.spps-digest-step{font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--dsw-alias-brand-primary) 12%,transparent);color:var(--dsw-alias-label-primary)}.spps-digest-list{margin:0;padding-left:16px;font-size:11px;line-height:1.7}.spps-digest-note{font-size:10px;opacity:.6}.spps-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:3px;border:1px solid color-mix(in oklab,var(--dsw-alias-label-primary) 16%,transparent)}.spps-deep{display:flex;gap:6px;align-items:center;font-size:11px;opacity:.8;margin:2px 0 6px}
+.spps-import-err{border-color:var(--dsw-alias-state-danger-primary);color:var(--dsw-alias-state-danger-primary)}.spps-tpl-blank{display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin-bottom:10px;border:1px dashed var(--dsw-alias-border-secondary);border-radius:10px;background:var(--dsw-alias-bg-secondary,rgba(127,127,127,.06));color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.55}.spps-tpl-blank strong{color:var(--dsw-alias-label-primary);font-size:13px;font-weight:650}.spps-tpl-blank-hint{font-size:11px;opacity:.85}.spps-tpl-lib{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--dsw-alias-border-secondary)}.spps-tpl-lib-label{flex:1 1 100%;font-size:11px;line-height:1.5}.spps-tpl-lib-btn{display:inline-block;padding:5px 12px;border-radius:7px;font-size:12px;font-weight:650;text-decoration:none;background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary-inverted)}.spps-tpl-lib-btn:hover{filter:brightness(1.08)}.spps-tpl-lib-btn-off{background:var(--dsw-alias-bg-secondary);color:var(--dsw-alias-label-secondary);cursor:default;filter:none}.spps-tpl-lib-btn-off:hover{filter:none}.spps-tpl-lib-note{flex:1 1 100%;font-size:11px;opacity:.8;line-height:1.5}.spps-digest{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px;padding:12px 14px;border:1px solid var(--dsw-alias-border-secondary);border-radius:10px;background:color-mix(in oklab,var(--dsw-alias-bg-layer-1) 82%,transparent)}.spps-digest-head{font-size:12px;font-weight:700;letter-spacing:.02em}.spps-digest-row{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:11px;line-height:1.6}.spps-digest-row b{font-size:14px;font-variant-numeric:tabular-nums}.spps-digest-row i{opacity:.4;font-style:normal;margin:0 2px}.spps-digest-label{font-size:11px;opacity:.65}.spps-digest-flow{display:flex;flex-wrap:wrap;gap:4px}.spps-digest-step{font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--dsw-alias-brand-primary) 12%,transparent);color:var(--dsw-alias-label-primary)}.spps-digest-list{margin:0;padding-left:16px;font-size:11px;line-height:1.7}.spps-digest-note{font-size:10px;opacity:.6}.spps-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:3px;border:1px solid color-mix(in oklab,var(--dsw-alias-label-primary) 16%,transparent)}.spps-deep{display:flex;gap:6px;align-items:center;font-size:11px;opacity:.8;margin:2px 0 6px}
 .spps-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .spps-btn-status{font-size:11px;color:var(--dsw-alias-state-success-primary)}
 .spps-warn{font-size:11px;color:var(--dsw-alias-state-error-primary);margin:8px 0 0}
@@ -127,7 +127,7 @@ window.__ModuleLoader__.load({
 .spps-favbar button{margin-left:auto;height:26px;padding:0 11px;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font:inherit;font-size:11px;cursor:pointer;transition:all 120ms}
 .spps-favbar button:hover{color:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary)}
 
-.spps-fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:13px;margin-bottom:16px}
+.spps-fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,224px),1fr));gap:13px;margin-bottom:16px}
 .spps-fx{display:flex;flex-direction:column;gap:8px;padding:14px 15px;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-layer-1);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color 140ms,transform 140ms,box-shadow 140ms}
 .spps-fx:hover{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-bg-layer-2);transform:translateY(-2px);box-shadow:0 6px 18px var(--dsw-alias-shadow-1)}
 .spps-fx[data-active="true"]{border-color:var(--dsw-alias-brand-primary);box-shadow:0 0 0 1px var(--dsw-alias-brand-primary) inset}
@@ -142,8 +142,8 @@ window.__ModuleLoader__.load({
 .spps-fx-detail{border:1px solid var(--dsw-alias-brand-primary);border-radius:12px;padding:16px 18px;background:var(--dsw-alias-bg-layer-1);margin-bottom:14px;box-shadow:0 8px 24px var(--dsw-alias-shadow-1)}
 .spps-fx-detail h3{margin:0 0 6px;font-size:15px}
 .spps-fx-detail p{margin:5px 0;font-size:12px;color:var(--dsw-alias-label-secondary)}
-.spps-fx-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.spps-tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px;margin-bottom:16px}
+.spps-fx-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.spps-tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,216px),1fr));gap:12px;margin-bottom:16px}
 .spps-tpl{position:relative;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-layer-1);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color 140ms,transform 140ms,box-shadow 140ms}
 .spps-tpl-prev{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--dsw-alias-bg-layer-3);border-bottom:1px solid var(--dsw-alias-border-l2)}
 .spps-tpl-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 260ms ease}
@@ -181,6 +181,7 @@ window.__ModuleLoader__.load({
 .spps-deck-sub{grid-column:1;font-size:10.5px;color:var(--dsw-alias-text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spps-deck-acts{grid-column:2;grid-row:1/3;display:flex;gap:6px;align-items:center}
 .spps-loading{font-size:12px;color:var(--dsw-alias-text-secondary);padding:10px 0}
+.spps-preview-check{margin:8px 0 12px}
 .spps-preview-meta{font-size:11px;color:var(--dsw-alias-text-secondary);margin:4px 0 10px}
 .spps-page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .spps-page-cell{margin:0;cursor:zoom-in;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;
@@ -188,9 +189,9 @@ window.__ModuleLoader__.load({
 .spps-page-cell:hover{border-color:var(--dsw-alias-brand-primary);transform:translateY(-1px)}
 .spps-page-cell img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--dsw-alias-bg-l2)}
 .spps-page-cell figcaption{font-size:10.5px;text-align:center;padding:4px 0;color:var(--dsw-alias-text-secondary)}
-.spps-zoom{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.78);cursor:zoom-out;padding:3vh 3vw}
-.spps-zoom img{max-width:100%;max-height:94vh;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.spps-zoom{width:100%;height:100%;border:0;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--dsw-alias-label-primary) 25%,var(--dsw-alias-bg-base));cursor:zoom-out;padding:3vh 3vw}
+.spps-zoom img{max-width:100%;max-height:94vh;border-radius:8px;box-shadow:0 18px 60px var(--dsw-alias-shadow-1)}
 .spps-acts{display:flex;flex-direction:column;gap:10px}
 .spps-act{border:1px solid var(--dsw-alias-border-l1);border-left:3px solid var(--dsw-alias-brand-primary);
   border-radius:9px;padding:10px 12px;background:color-mix(in oklab,var(--dsw-alias-bg-l1) 90%,transparent)}
@@ -222,7 +223,303 @@ window.__ModuleLoader__.load({
 .spps-fx-scenes{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .spps-fx-scene{font-size:9.5px;padding:1px 6px;border-radius:5px;
   color:var(--dsw-alias-text-secondary);border:1px solid var(--dsw-alias-border-l1)}
+.spps-template-filters{display:flex;flex-wrap:wrap;gap:8px}
+.spps-filter-select{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-text-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 9px;min-width:0;max-width:100%;font:inherit}
+.spps-template-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;color:var(--dsw-alias-text-secondary);font-size:11px}
+.spps-source-status{display:inline-block;padding:2px 6px;border-radius:6px;border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-text-secondary)}
+.spps-source-status[data-status="present"],.spps-source-status[data-status="imported"]{color:var(--dsw-alias-state-success-primary)}
+.spps-source-status[data-status="missing"],.spps-source-status[data-status="unsupported"]{color:var(--dsw-alias-state-warning-primary)}
+.spps-motion-frame{aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;margin:0 0 8px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-text-secondary)}
+.spps-motion-frame img{width:100%;height:100%;object-fit:contain;min-height:0}
+.spps-qa-header,.spps-qa-item-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.spps-qa-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.spps-qa-count,.spps-qa-item{border:1px solid var(--dsw-alias-border-l1);border-inline-start:3px solid var(--dsw-alias-border-l2);border-radius:8px;padding:10px;background:var(--dsw-alias-bg-layer-1)}
+.spps-qa-count strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.spps-qa-count[data-level="error"],.spps-qa-item[data-level="error"]{border-inline-start-color:var(--dsw-alias-state-error-primary)}
+.spps-qa-count[data-level="warning"],.spps-qa-item[data-level="warning"]{border-inline-start-color:var(--dsw-alias-state-warning-primary)}
+.spps-qa-list{display:grid;gap:8px;padding:0;list-style:none}
+.spps-qa-level{margin-inline-end:8px;color:var(--dsw-alias-text-secondary)}
+.spps-qa-item[data-level="error"] .spps-qa-level{color:var(--dsw-alias-state-error-primary)}
+.spps-qa-item[data-level="warning"] .spps-qa-level{color:var(--dsw-alias-state-warning-primary)}
+.spps-qa-item p{margin:6px 0 0;overflow-wrap:anywhere}
+.spps-qa-advice{color:var(--dsw-alias-text-secondary)}
+.spps-page-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.spps-root :is(button,select,input):focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+
+.spps-tpl-wrap{position:relative;min-width:0;display:flex}
+.spps-tpl-wrap .spps-tpl{width:100%;text-align:left}
+.spps-tpl-wrap .spps-card-fav{opacity:1}
+.spps-motion-frame{width:100%}
+@media(prefers-reduced-motion:reduce){.spps-root *{transition:none}}
+
+.spps-workflow-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.spps-workflow-field{display:grid;gap:4px;align-content:start;color:var(--dsw-alias-label-primary);font-weight:550;margin:5px 0 10px}
+.spps-workflow-field :is(input,textarea){width:100%;font-weight:400}
+.spps-workflow-list{list-style:none;padding:0;display:grid;gap:10px}
+.spps-workflow-row,.spps-workflow-instruction{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:12px;background:var(--dsw-alias-bg-layer-1)}
+.spps-workflow-instruction{margin-top:12px}
+.spps-workflow-controls{margin:0;gap:6px}
+.spps-workflow-action{margin:8px 0}
+
+.spps-visual-samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));gap:10px;margin:10px 0}
+.spps-visual-samples figure{margin:0;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;overflow:hidden}
+.spps-visual-samples img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--dsw-alias-bg-layer-2)}
+.spps-visual-samples figcaption{padding:7px 9px;color:var(--dsw-alias-label-secondary)}
+.spps-visual-results{margin:10px 0 12px}
+
 `;
+
+    const UI_ZH = {
+      "meta.description": "19 套视觉系统、29 条红线、13 步工作流、32 条命令、22 个动效及学术导航、20 条配方、95 份模板目录。",
+      "templates.count": "95 份模板目录",
+      "templates.hint": "从自备原件开始填充，或先浏览目录里的风格和版式。",
+      "templates.search": "搜索模板名、风格标签或场景，例如红金、路演",
+      "templates.available": "找到原文件",
+      "templates.bundledOnly": "当前没有可以填充的模板",
+      "templates.emptyBundled": "目录提供参考封面与结构。你可以导入自己的 PPTX，或从风格库开始自由生成。",
+      "effects.count": "22 个动效 + 学术导航 · 20 条配方 · 4 一键注入 / 11 基础版 / 8 需生成",
+      "effects.hint": "关键帧供选型参考。请根据徽标确认当前工作流实际能产出什么。",
+      "effects.goal": "点开卡片可查看素材要求和接入方式。",
+      "about.body": "模板检索、页面预览、稿件体检与动效选型 · 配套 smart-ppt-designer 9.0.8",
+      "effects.injectBasic": "基础版转场",
+      "templates.matches": "显示 {n} 份 / 共 {total} 份",
+      "templates.checkFailed": "原文件状态暂未核实",
+      "templates.recheck": "重新检查原文件",
+      "templates.reset": "清空筛选",
+      "templates.modeUnknown": "未标注",
+      "templates.attachOriginal": "已保存模板结构和封面。发送指令时，请在会话中一并上传原始 PPTX。",
+      "templates.filter.mode": "全部明暗",
+      "templates.filter.pages": "全部页数",
+      "templates.filter.family": "全部风格族",
+      "templates.filter.availability": "全部文件状态",
+      "templates.status.usable": "有原文件或已导入",
+      "templates.status.present": "找到原文件",
+      "templates.status.imported": "已导入结构",
+      "templates.status.missing": "缺原文件",
+      "templates.status.unknown": "待核实",
+      "effects.manual": "这条要现做，不是一键出的。先确认适配方案、素材和制作时间。",
+      "effects.basicNote": "这条目前只产出通用平滑切换，参考帧展示的是目标效果。",
+      "effects.autoFade": "这条当前产出淡入，并每 2 秒自动换片。用于现场演讲前请先确认。",
+      "effects.scenes": "适合 {scenes}",
+      "effects.noFrame": "无预览",
+      "effects.frameAlt": "{name}的静态参考帧",
+      "effects.plan": "复制适配需求",
+      "tab.qa": "体检",
+      "qa.refresh": "刷新报告",
+      "qa.loading": "正在读取工作区报告…",
+      "qa.empty": "先生成一份稿再回来。请在工作区保留生成后的检测报告。",
+      "qa.failed": "读取报告失败，请刷新重试。",
+      "qa.none": "报告没有列出问题。",
+      "qa.more": "显示更多条目",
+      "qa.error": "错误",
+      "qa.warning": "警告",
+      "qa.info": "提示",
+      "qa.global": "全局",
+      "qa.page": "第 {n} 页",
+      "qa.jump": "预览第 {n} 页",
+      "qa.closePreview": "关闭放大预览",
+      "qa.forDeck": "查看这份稿件的体检",
+      "qa.noDeckReport": "这份稿件还没有匹配的检测报告。运行排版检测后刷新。",
+      "qa.stale": "稿件在报告生成后又保存过。请重新检测，确认问题和页码仍然准确。",
+      "qa.latest": "查看工作区最新报告",
+      "templates.status.unsupported": "旧格式需转换",
+      "templates.convert": "请把旧格式另存为 PPTX，再导入模板。",
+      "templates.noPreview": "暂无封面预览",
+      "templates.pagesUnit": "页",
+      "effects.minslides": "所需最少页数",
+      "fav.toggle": "收藏模板",
+      "fav.bar": "已收藏 {n} 项",
+      "fav.clear": "清空检索",
+      "send.title": "填入对话",
+      "send.sent": "指令已填入对话",
+      "send.failed": "未能填入；可复制指令"
+    };
+
+    const UI_EN = {
+      "meta.description": "19 visual systems, 29 red lines, 13 workflow steps, 32 commands, 22 effects plus academic navigation, 20 recipes and 95 template references.",
+      "templates.count": "95 template references",
+      "templates.hint": "Import a deck to fill, or browse the catalog for design and layout references.",
+      "templates.search": "Search template names, tags or use cases",
+      "templates.available": "Source found",
+      "templates.bundledOnly": "No templates ready to fill",
+      "templates.emptyBundled": "Browse the cover references and layouts, import your own PPTX, or start from a visual style.",
+      "effects.count": "22 effects + academic navigation · 20 recipes · 4 ready / 11 basic / 8 need generation",
+      "effects.hint": "Reference frames help you choose. Check the badge for what the current workflow produces.",
+      "effects.goal": "Open a card to see the material requirements and workflow.",
+      "about.body": "Templates, slide previews, layout checks and motion · for smart-ppt-designer 9.0.8",
+      "effects.injectBasic": "Basic transition",
+      "templates.matches": "Showing {n} of {total}",
+      "templates.checkFailed": "Source availability could not be checked",
+      "templates.recheck": "Recheck source files",
+      "templates.reset": "Clear filters",
+      "templates.modeUnknown": "Unspecified",
+      "templates.attachOriginal": "The cover and structure are saved. Attach the original PPTX in the conversation when using this instruction.",
+      "templates.filter.mode": "All tones",
+      "templates.filter.pages": "All lengths",
+      "templates.filter.family": "All style families",
+      "templates.filter.availability": "All file statuses",
+      "templates.status.usable": "Found or imported",
+      "templates.status.present": "Source found",
+      "templates.status.imported": "Structure imported",
+      "templates.status.missing": "Source missing",
+      "templates.status.unknown": "Unverified",
+      "effects.manual": "This effect needs custom work. Confirm the approach, assets and timing before proceeding.",
+      "effects.basicNote": "The basic workflow produces a generic Morph. The frame shows the target effect.",
+      "effects.autoFade": "This recipe fades and advances every two seconds. Confirm it before using it in a live talk.",
+      "effects.scenes": "Best for {scenes}",
+      "effects.noFrame": "No preview",
+      "effects.frameAlt": "Static reference frame for {name}",
+      "effects.plan": "Copy adaptation brief",
+      "tab.qa": "Layout check",
+      "qa.refresh": "Refresh report",
+      "qa.loading": "Reading the workspace report…",
+      "qa.empty": "Generate a deck first and keep its layout report in the workspace.",
+      "qa.failed": "Could not load the report. Refresh to try again.",
+      "qa.none": "The report lists no issues.",
+      "qa.more": "Show more issues",
+      "qa.error": "Errors",
+      "qa.warning": "Warnings",
+      "qa.info": "Info",
+      "qa.global": "Deck-wide",
+      "qa.page": "Page {n}",
+      "qa.jump": "Preview page {n}",
+      "qa.closePreview": "Close enlarged preview",
+      "qa.forDeck": "Check this deck",
+      "qa.noDeckReport": "This deck has no matching report. Run the layout check and refresh.",
+      "qa.stale": "The deck was saved after this report. Run the check again to confirm the issues and page numbers.",
+      "qa.latest": "Latest workspace report",
+      "templates.status.unsupported": "Older format",
+      "templates.convert": "Save the deck as PPTX, then import it.",
+      "templates.noPreview": "No cover preview",
+      "templates.pagesUnit": "pages",
+      "effects.minslides": "Minimum slides",
+      "fav.toggle": "Favorite template",
+      "fav.bar": "{n} favorites",
+      "fav.clear": "Clear search",
+      "send.title": "Fill conversation",
+      "send.sent": "Instruction added to the conversation",
+      "send.failed": "Could not fill the conversation; copy the instruction"
+    };
+
+    const WORKFLOW_ZH = {
+      "tab.outline": "逐页大纲",
+      "tab.revision": "单页修订",
+      "outline.name": "稿件标题",
+      "outline.audience": "听众与汇报目标",
+      "outline.framework": "叙事框架",
+      "outline.addFramework": "添加框架章节",
+      "outline.addSlide": "添加一页",
+      "outline.pageTitle": "页面标题",
+      "outline.claim": "本页核心结论",
+      "outline.evidence": "材料、来源或图表设想（可选）",
+      "outline.up": "上移",
+      "outline.down": "下移",
+      "outline.remove": "删除此页",
+      "outline.confirm": "确认大纲",
+      "outline.export": "保存大纲 JSON",
+      "outline.import": "导入大纲 JSON",
+      "outline.invalid": "需要标题、听众与目标，以及至少一页完整的页面标题和结论。",
+      "outline.importError": "无法导入。请选择工作台导出的逐页大纲 JSON。",
+      "outline.importAsk": "用这份大纲替换当前草稿？",
+      "outline.confirmed": "已确认 {n} 页。将指令填入会话后，可以附上原始材料并发送。",
+      "outline.fromStory": "在逐页大纲中使用",
+      "handoff.open": "填入会话",
+      "handoff.copy": "复制指令",
+      "handoff.label": "会话指令",
+      "handoff.busy": "会话里已有草稿，指令已复制。",
+      "handoff.sent": "已填入会话，请检查并发送。",
+      "handoff.manual": "可手动选中指令后复制。",
+      "handoff.copied": "已复制到剪贴板。",
+      "revision.fix": "只修这一页",
+      "revision.empty": "从体检结果选择一条有页码的问题，开始单页修订。",
+      "revision.instructions": "这次还要怎么改？",
+      "revision.linked": "已匹配原页面计划。",
+      "revision.unlinked": "未匹配到原页面计划。发送前请一并提供 plan.json 和实际使用的候选方案。",
+      "revision.prepare": "准备修改指令",
+      "revision.back": "返回这份稿件的体检",
+      "revision.stale": "检测结果早于当前稿件。请重跑检测或在修改前确认该页仍有这个问题。"
+    };
+
+    const WORKFLOW_EN = {
+      "tab.outline": "Slide outline",
+      "tab.revision": "Slide revision",
+      "outline.name": "Deck title",
+      "outline.audience": "Audience and objective",
+      "outline.framework": "Narrative framework",
+      "outline.addFramework": "Add framework sections",
+      "outline.addSlide": "Add slide",
+      "outline.pageTitle": "Slide title",
+      "outline.claim": "Main takeaway",
+      "outline.evidence": "Evidence, sources or chart idea (optional)",
+      "outline.up": "Move up",
+      "outline.down": "Move down",
+      "outline.remove": "Remove slide",
+      "outline.confirm": "Confirm outline",
+      "outline.export": "Save outline JSON",
+      "outline.import": "Import outline JSON",
+      "outline.invalid": "Add a deck title, an audience and objective, and at least one slide with a title and takeaway.",
+      "outline.importError": "Choose a slide outline JSON exported by this workbench.",
+      "outline.importAsk": "Replace the current draft with this outline?",
+      "outline.confirmed": "{n} slides confirmed. Add the instruction to the conversation, attach source material and send.",
+      "outline.fromStory": "Use in the slide outline",
+      "handoff.open": "Add to conversation",
+      "handoff.copy": "Copy instruction",
+      "handoff.label": "Conversation instruction",
+      "handoff.busy": "The composer already has a draft. The instruction was copied.",
+      "handoff.sent": "Added to the conversation. Review it and send.",
+      "handoff.manual": "Select the instruction to copy it manually.",
+      "handoff.copied": "Copied to the clipboard.",
+      "revision.fix": "Revise this slide",
+      "revision.empty": "Select a layout issue with a page number to start a revision.",
+      "revision.instructions": "Additional changes for this slide",
+      "revision.linked": "The original page plan is linked.",
+      "revision.unlinked": "Attach the original plan.json and identify its candidate before sending.",
+      "revision.prepare": "Prepare revision instruction",
+      "revision.back": "Return to this deck’s report",
+      "revision.stale": "The deck was saved after this check. Run it again or confirm the issue before changing the slide."
+    };
+
+    const VISUAL_ZH = {
+      "visual.title": "三页样张确认",
+      "visual.standard": "视觉基准 · 药安管家。墨绿导航、暖白和少量哑金，按竞赛答辩的高密度信息组织。",
+      "visual.cover": "封面",
+      "visual.content": "常规内容页",
+      "visual.evidence": "数据／证据页",
+      "visual.path": "样张路径（留空时在工作区寻找）",
+      "visual.load": "加载样张",
+      "visual.approve": "确认样张并准备全稿指令",
+      "visual.build": "生成全稿",
+      "visual.sampleFailed": "未能加载或核对样张。请确认文件名为 {name}、页数符合选定代表页，然后重新加载。",
+      "visual.objects": "{n} 个对象",
+      "visual.run": "检查渲染后标题对比度",
+      "visual.failed": "未能完成视觉检查，可先确认稿件能渲染并重新打开报告。",
+      "visual.coverage": "可测标题 {n} / {total} 页。仅估算显式单色的原生文字，图片文字、多色或继承颜色的标题需人工复核。",
+      "visual.weak": "第 {n} 页标题对比疑似偏低",
+      "visual.noWarning": "已测标题未低于 3:1。",
+      "visual.advice": "请核对标题与背景。浅底优先使用深色字，深底可加局部蒙版。",
+      "outline.confirmed": "已确认 {n} 页大纲。先生成并确认代表页样张。"
+    };
+
+    const VISUAL_EN = {
+      "visual.title": "Representative slide review",
+      "visual.standard": "Visual reference: Yao’an Guanjia. Dark green navigation, warm white, subtle gold and dense competition layouts.",
+      "visual.cover": "Cover",
+      "visual.content": "Content slide",
+      "visual.evidence": "Data or evidence slide",
+      "visual.path": "Sample path (leave blank to search the workspace)",
+      "visual.load": "Load samples",
+      "visual.approve": "Approve samples and prepare full deck",
+      "visual.build": "Build the full deck",
+      "visual.sampleFailed": "Could not load or verify the sample. Check that it is named {name} and has the expected number of slides.",
+      "visual.objects": "{n} objects",
+      "visual.run": "Check rendered title contrast",
+      "visual.failed": "Could not check contrast. Make sure the deck renders and reload the report.",
+      "visual.coverage": "Measured titles on {n} of {total} slides. Image text, multicolor titles and inherited colors need manual review.",
+      "visual.weak": "Possible low contrast on page {n}",
+      "visual.noWarning": "No measured title fell below 3:1.",
+      "visual.advice": "Check the title against its background. Use dark text on light backgrounds or a local overlay on dark imagery.",
+      "outline.confirmed": "{n} outline slides confirmed. Generate and approve the representative slides first."
+    };
 
     function makeT(ctx, disposers) {
       const svc = ctx.locale;
@@ -232,11 +529,13 @@ window.__ModuleLoader__.load({
         const raw = snap && (snap.locale || snap.id || snap.language || snap.current || snap.activeLocale);
         if (typeof raw === 'string' && raw) lang = raw;
       } catch (e) { /* fall back to Chinese */ }
-      const dict = /^en/i.test(lang) ? EN : ZH;
+      const zh = { ...ZH, ...UI_ZH, ...WORKFLOW_ZH, ...VISUAL_ZH };
+      const en = { ...EN, ...UI_EN, ...WORKFLOW_EN, ...VISUAL_EN };
+      const dict = /^en/i.test(lang) ? en : zh;
       try {
         if (svc && typeof svc.register === 'function') {
-          const a = svc.register(NS, 'zh', ZH);
-          const b = svc.register(NS, 'en', EN);
+          const a = svc.register(NS, 'zh', zh);
+          const b = svc.register(NS, 'en', en);
           if (typeof a === 'function') disposers.push(a);
           if (typeof b === 'function') disposers.push(b);
         }
@@ -366,6 +665,7 @@ window.__ModuleLoader__.load({
       const [meta, setMeta] = React.useState(null);
       const [err, setErr] = React.useState('');
       const [zoom, setZoom] = React.useState(null);
+      const renderRequest = React.useRef(0);
 
       // 挂载即扫描：此前列表只从 localStorage 读，没有任何东西写入它，
       // 于是这个 tab 永远是空的（本轮修复的根因）。
@@ -409,7 +709,9 @@ window.__ModuleLoader__.load({
         remember(next);
       };
 
-      const render = async (deck, force) => {
+      const render = async (deck, force, page) => {
+        const request = ++renderRequest.current;
+        setZoom(null);
         setActive(deck.path);
         setState('rendering');
         setErr('');
@@ -420,6 +722,7 @@ window.__ModuleLoader__.load({
             body: JSON.stringify({ path: deck.path, force: !!force }),
           });
           const data = await res.json();
+          if (request !== renderRequest.current) return;
           if (!data || !data.ok) {
             setState('failed');
             setErr((data && data.error) || t('preview.failed'));
@@ -431,11 +734,18 @@ window.__ModuleLoader__.load({
           for (let i = 1; i <= data.slides; i += 1) list.push(i);
           setPages(list);
           setState('ready');
+          if (page && page <= data.slides) setZoom(page);
         } catch (e) {
+          if (request !== renderRequest.current) return;
           setState('failed');
           setErr(String(e && e.message ? e.message : e));
         }
       };
+
+      React.useEffect(() => {
+        if (props.target) render({ path: props.target.path }, false, props.target.page);
+        return () => { renderRequest.current += 1; };
+      }, [props.target]);
 
       const src = (n) => {
         if (!meta || !meta.key) return '';
@@ -496,6 +806,8 @@ window.__ModuleLoader__.load({
                 )
               )
             )),
+        active ? h('button', { type: 'button', className: 'spps-chip spps-preview-check',
+          onClick: () => props.onReport(active) }, t('qa.forDeck')) : null,
         state === 'rendering' ? h('div', { className: 'spps-loading' }, t('preview.rendering')) : null,
         state === 'failed' ? h('div', { className: 'spps-warn' }, t('preview.failed') + '：' + err) : null,
         state === 'ready' && pages.length > 0
@@ -510,16 +822,17 @@ window.__ModuleLoader__.load({
                   key: n,
                   className: 'spps-page-cell',
                   title: t('preview.clickToZoom'),
-                  onClick: () => setZoom(n),
                 },
-                  h('img', { src: src(n), alt: 'p' + n, loading: 'lazy' }),
+                  h('button', { type: 'button', className: 'spps-page-open', onClick: () => setZoom(n) },
+                    h('img', { src: src(n), alt: t('qa.page').replace('{n}', n), loading: 'lazy' })),
                   h('figcaption', null, String(n))
                 )
               ))
             )
           : null,
         zoom !== null
-          ? h('div', { className: 'spps-zoom', onClick: () => setZoom(null) },
+          ? h('button', { type: 'button', autoFocus: true, className: 'spps-zoom', onClick: () => setZoom(null),
+                onKeyDown: e => { if (e.key === 'Escape') setZoom(null); }, 'aria-label': t('qa.closePreview') },
               h('img', { src: src(zoom), alt: 'zoom' }))
           : null
       );
@@ -583,6 +896,8 @@ window.__ModuleLoader__.load({
             onClick: () => setPick(k),
           }, frames[k].label || k))
         ),
+        h('button', { type: 'button', className: 'spps-btn spps-workflow-action',
+          onClick: () => props.onOutline(pick) }, t('outline.fromStory')),
         cur.total_pages_hint ? h('div', { className: 'spps-detail-sub' }, cur.total_pages_hint) : null,
         h('div', { className: 'spps-acts' }, (cur.acts || []).map((a) =>
           h('div', { key: a.key || a.label, className: 'spps-act' },
@@ -805,12 +1120,31 @@ window.__ModuleLoader__.load({
         )));
     }
 
+    function useSelectedDetail(id) {
+      const ref = React.useRef(null);
+      React.useEffect(() => {
+        if (id) ref.current?.scrollIntoView({ block: 'nearest' });
+      }, [id]);
+      return ref;
+    }
+
+    function MotionFrame({ effect, t }) {
+      const [failed, setFailed] = React.useState(false);
+      return h('div', { className: 'spps-motion-frame' },
+        failed ? h('span', null, t('effects.noFrame')) : h('img', {
+          src: '/smart-ppt-studio/motion-frame?id=' + encodeURIComponent(effect.id),
+          alt: t('effects.frameAlt').replace('{name}', effect.name), loading: 'lazy',
+          onError: () => setFailed(true),
+        }));
+    }
+
     function EffectsBrowser(props) {
       const t = props.t;
       const list = (STYLE_DATA.effects || []).slice()
-        .sort((a, b) => (b.tier || 0) - (a.tier || 0) || String(a.id).localeCompare(String(b.id)));
+        .sort((a, b) => (b.tier || 0) - (a.tier || 0) || String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
       const [sel, setSel] = React.useState(null);
       const cur = list.find((e) => e.id === sel) || null;
+      const detail = useSelectedDetail(cur?.id);
       return h('div', null,
         h('div', { className: 'spps-notice' }, t('effects.hint')),
         h('div', { className: 'spps-notice' }, t('effects.goal')),
@@ -822,11 +1156,10 @@ window.__ModuleLoader__.load({
             'data-active': String(sel === e.id),
             onClick: () => setSel(sel === e.id ? null : e.id),
           },
+            h(MotionFrame, { effect: e, t }),
             h('div', { className: 'spps-fx-top' },
               h('span', { className: 'spps-fx-id' }, e.id),
               h('span', { className: 'spps-fx-name' }, e.name)),
-            e.tier_label ? h('span', { className: 'spps-fx-tag', style: { alignSelf: 'flex-start' } },
-              t('effects.tier') + ' ' + e.tier_label) : null,
             e.inject ? h('span', {
               className: 'spps-fx-inject',
               'data-inject': e.inject,
@@ -834,20 +1167,20 @@ window.__ModuleLoader__.load({
             }, e.inject === 'full' ? t('effects.injectFull')
               : e.inject === 'basic' ? t('effects.injectBasic')
               : t('effects.injectGenerate')) : null,
-            e.scenes && e.scenes.length ? h('div', { className: 'spps-fx-scenes' },
-              e.scenes.slice(0, 3).map((sc, i) => h('span', { key: i, className: 'spps-fx-scene' }, sc))
-            ) : null,
-            h('div', { className: 'spps-fx-sum' }, e.summary),
+            e.scenes?.length ? h('div', { className: 'spps-fx-sum' },
+              t('effects.scenes').replace('{scenes}', e.scenes.slice(0, 3).join(' / '))) : null,
             h('div', { className: 'spps-fx-meta' },
               e.pages ? h('span', { className: 'spps-fx-tag' }, t('effects.pages') + ' ' + e.pages) : null,
               e.pics ? h('span', { className: 'spps-fx-tag' }, t('effects.pics') + ' ' + e.pics) : null,
               (e.variants || []).length
                 ? h('span', { className: 'spps-fx-tag' }, t('effects.variant') + ': ' + e.variants.join('/'))
                 : null),
-            h('div', { className: 'spps-fx-req' }, t('effects.req') + '：' + e.requirement)
+            e.requirement ? h('div', { className: 'spps-fx-req' }, t('effects.req') + '：' + e.requirement) : null
           ))),
-        cur ? h('div', { className: 'spps-fx-detail' },
+        cur ? h('div', { className: 'spps-fx-detail', ref: detail },
           h('h3', null, cur.id + ' · ' + cur.name),
+          cur.inject === 'generate' ? h('div', { className: 'spps-notice', role: 'status' }, t('effects.manual')) : null,
+          cur.inject === 'basic' ? h('div', { className: 'spps-notice' }, cur.id === '效果9' ? t('effects.autoFade') : t('effects.basicNote')) : null,
             cur.digest ? h('div', { className: 'spps-digest' },
               h('div', { className: 'spps-digest-head' }, t('digest.title')),
               h('div', { className: 'spps-digest-row' },
@@ -876,38 +1209,29 @@ window.__ModuleLoader__.load({
                 : null,
               cur.digest.truncated ? h('div', { className: 'spps-digest-note' }, t('digest.truncated')) : null)
               : null,
-          h('p', null, cur.summary),
-          h('p', null, t('effects.req') + '：' + cur.requirement),
-          h('p', null, t('effects.pics') + '：' + cur.pics +
-            (cur.pages ? '　' + t('effects.pages') + '：' + cur.pages : '')),
-          cur.preview ? h('p', { className: 'spps-fx-path' }, 'preview: ' + cur.preview) : null,
-          h('p', null, t('effects.integration') + '：' + (
-            cur.overlayable === 'unit' ? '动画单元（' + (cur.motion_layer || '') + '）：apply_effect_unit.py 注入形状/timing，已实测可叠加'
-            : cur.overlayable === 'equivalent' ? '等价覆盖：本包淡入+Morph 已覆盖，无需注入'
-            : cur.overlayable === 'conditional' ? 'overlay 叠加（有适用条件，浅亮底会失效）'
-            : cur.overlayable === false ? 'route 换链（整套版式）'
-            : 'overlay 叠加（可）：主链出稿后叠动画内核，不换链/不加页/页数无关')),
-          h('p', null, t('effects.minslides') + '：' + (cur.min_slides || '任意') + '　（表中「页数」只是原参考稿长度，不是动画门槛）'),
-          h('p', { className: 'spps-fx-path' }, cur.dir + '/recipe.md · spec.json · svg/ · reference/'),
+          (cur.summary || cur.recommend_reason) ? h('p', null, cur.summary || cur.recommend_reason) : null,
+          (cur.requirement || cur.tier_reason) ? h('p', null, t('effects.req') + '：' + (cur.requirement || cur.tier_reason)) : null,
+          cur.pics !== undefined ? h('p', null, t('effects.pics') + '：' + cur.pics +
+            (cur.pages ? '　' + t('effects.pages') + '：' + cur.pages : '')) : null,
+          h('p', null, t('effects.minslides') + '：' + (cur.min_slides || '—')),
           h('div', { className: 'spps-fx-btns' },
             h('button', {
               type: 'button', className: 'spps-btn',
               onClick: () => {
-                const msg = '用 ' + cur.id + '（' + cur.name + '）做这份 PPT，走 overlay 叠加模式：'
-                  + 'design_brief.animation_library_enabled=true、'
-                  + 'motion_mode="overlay"、motion_recipe="' + cur.id + '"。'
-                  + '主链 build_pptx.js 正常出稿（版式/书法/备注照常），'
-                  + (cur.overlayable === 'unit'
-                      ? '出稿后跑 scripts/apply_effect_unit.py --effect ' + cur.id + ' 注入动画单元。'
-                      : cur.overlayable === 'equivalent'
-                        ? '本包淡入+Morph 已等价覆盖，无需注入。'
-                        : '出稿后跑 scripts/apply_motion.py --recipe ' + cur.id + ' 叠加动画内核。')
-                  + '不换链、不加页、不改版式；最后用 PowerPoint COM 真开验证。';
+                const lead = '请为这份 PPT 使用 ' + cur.id + '（' + cur.name + '）。';
+                const plan = cur.inject === 'generate'
+                  ? '这条需要制作。请先按配方和参考件给出适配方案，确认后再做。整版式用模板路线。'
+                  : cur.inject === 'full'
+                    ? '用 apply_effect_unit.py --effect ' + cur.id + '，保留原稿并另存。先告知会插入 ' +
+                      (['效果2', '效果4'].includes(cur.id) ? '2 张形变页。' : '1 张页内动画页。')
+                    : '这是基础转场，请先等我确认，再用 apply_motion.py --recipe ' + cur.id + ' 另存副本。' +
+                      (cur.id === '效果9' ? '该配方每 2 秒自动换片，请单独确认自动换片。' : '产物仅为通用平滑切换。');
+                const msg = lead + plan + '最后检查实际页数和放映效果。';
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                   navigator.clipboard.writeText(msg);
                 }
               },
-            }, t('effects.pick')),
+            }, cur.inject === 'generate' ? t('effects.plan') : t('effects.pick')),
             h('button', {
               type: 'button', className: 'spps-chip',
               onClick: () => setSel(null),
@@ -1174,6 +1498,64 @@ window.__ModuleLoader__.load({
       if (x.path) return PREVIEW_ROUTE + encodeURIComponent(x.path); // 最后才试宿主路由
       return '';
     };
+    const TEMPLATE_PROBE = 'spps.templateProbe.1.10';
+    const TEMPLATE_FILTERS = 'spps.templateFilters.v1';
+    const FILTER_DEFAULTS = { query: '', mode: '', pages: '', family: '', availability: '' };
+    const familyStyles = {
+      '教育人文': '人文暖调', '乡村绿': '茶产业·茶绿清雅', '国潮红金': '国潮红金（棕金底）',
+      '科技黑金': '黑金科技·挑战杯通用',
+    };
+
+    function readLocal(key) {
+      try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+    }
+
+    function writeLocal(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* optional cache */ }
+    }
+
+    function templateIndex(item) {
+      const families = item.style_tags || [];
+      const styles = families.map(family => STYLE_DATA.styles.find(style => style.label === (familyStyles[family] || family)))
+        .filter(Boolean);
+      const modes = new Set(styles.map(style => style.mode));
+      return {
+        ...item,
+        mode: modes.size === 1 ? modes.values().next().value : 'unknown',
+        searchText: [item.id, item.name, ...families, ...(item.keywords || []), ...(item.scenes || []),
+          ...styles.flatMap(style => style.keywords || [])].join(' ').normalize('NFKC').toLowerCase(),
+      };
+    }
+
+    const TEMPLATE_CATALOG = (STYLE_DATA.templates || []).map(templateIndex);
+    const isTemplateSource = path => /\.(pptx|pptm|potx|ppsm|ppsx)$/i.test(path || '');
+    const TEMPLATE_PATHS = [...new Set(TEMPLATE_CATALOG.map(item => item.path).filter(isTemplateSource))];
+    let templateProbeRequest;
+
+    function probeTemplates(force) {
+      const cached = readLocal(TEMPLATE_PROBE);
+      if (!force && cached?.expires > Date.now() &&
+          TEMPLATE_PATHS.every(path => typeof cached.map?.[path] === 'boolean')) return Promise.resolve(cached.map);
+      if (templateProbeRequest) return templateProbeRequest;
+      templateProbeRequest = fetch('/smart-ppt-studio/probe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(TEMPLATE_PATHS),
+      }).then(response => {
+        if (!response.ok) throw new Error('probe failed');
+        return response.json();
+      }).then(map => {
+        if (!map || typeof map !== 'object') throw new Error('invalid probe');
+        writeLocal(TEMPLATE_PROBE, { expires: Date.now() + 60 * 60 * 1000, map });
+        return map;
+      }).finally(() => { templateProbeRequest = null; });
+      return templateProbeRequest;
+    }
+
+    function pageRange(pages) {
+      if (!(pages > 0)) return 'unknown';
+      if (pages <= 10) return 'short';
+      return pages <= 20 ? 'medium' : 'long';
+    }
+
     function TemplateBrowser(props) {
       const t = props.t;
       const fileRef = React.useRef(null);
@@ -1188,76 +1570,43 @@ window.__ModuleLoader__.load({
         setDeepAnalyze(on);
         try { localStorage.setItem('spps.deepAnalyze', on ? '1' : '0'); } catch (e) {}
       };
-      const [probed, setProbed] = React.useState(null);
-      // The bundled catalog was authored on the machine that built the list, so
-      // every `available: true` in it describes that machine, not this one. Ask
-      // the host which paths really exist once per mount and trust that answer.
+      const [probe, setProbe] = React.useState({ state: 'loading', map: {} });
+      const [probeVersion, setProbeVersion] = React.useState(0);
       React.useEffect(() => {
-        const bundled = STYLE_DATA.templates || [];
-        const paths = bundled.map((x) => x && x.path).filter((p) => typeof p === 'string' && p);
-        if (paths.length === 0) { setProbed({}); return undefined; }
         let cancelled = false;
-        fetch(PREVIEW_ROUTE.replace('/thumb', '/probe'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(paths),
-        })
-          .then((r) => (r.ok ? r.json() : {}))
-          .then((map) => { if (!cancelled) setProbed(map && typeof map === 'object' ? map : {}); })
-          .catch(() => { if (!cancelled) setProbed({}); });
-        return () => { cancelled = true; };
-      }, []);
-      const all = React.useMemo(() => {
-        const bundled = (STYLE_DATA.templates || []).map((x) => {
-          if (!x || !x.path || !probed) return x;
-          const present = Object.prototype.hasOwnProperty.call(probed, x.path) ? probed[x.path] : null;
-          return present === null ? x : { ...x, available: present === true };
+        setProbe({ state: 'loading', map: {} });
+        probeTemplates(probeVersion > 0).then(map => {
+          if (!cancelled) setProbe({ state: 'ready', map });
+        }).catch(() => {
+          if (!cancelled) setProbe({ state: 'failed', map: {} });
         });
-        return imported.concat(bundled);
-      }, [imported, probed]);
-
-      // Counted from the probe result rather than the authored catalog: a copy
-      // installed from the repository has the catalog but none of the files.
-      const usableCount = React.useMemo(
-        () => all.filter((x) => x && x.available).length,
-        [all],
-      );
-
-      // Nothing on this machine matches the bundled catalog. Say so once, at the
-      // top, instead of letting every card fail on click.
-      const noLocalTemplates = React.useMemo(() => {
-        const bundledTotal = (STYLE_DATA.templates || []).length;
-        if (bundledTotal === 0) return false;
-        return imported.length === 0 && usableCount === 0;
-      }, [imported, usableCount]);
-
-      // Optional external home for the deck files. Kept in data/styles.json so the
-      // link can be replaced without touching code, and hidden entirely while it
-      // is empty rather than shipping a dead button.
-      const library = (STYLE_DATA && STYLE_DATA.template_library) || {};
-      const libraryContact = typeof library.contact === 'string' ? library.contact.trim() : '';
-      const libraryEntry = true
-        ? h('div', { className: 'spps-tpl-lib' },
-            h('span', { className: 'spps-tpl-lib-label' }, (library.contact_label ? String(library.contact_label) + ' · ' : '') + t('templates.getLibrarySize')
-              .replace('95 份', String(library.count || 95) + ' 份')
-              .replace('6.2 GB', String(library.size_label || '6.2 GB'))
-              .replace('95 decks', String(library.count || 95) + ' decks')
-              .replace('about 6.2 GB', 'about ' + String(library.size_label || '6.2 GB'))),
-            libraryContact
-              ? h('a', {
-                  className: 'spps-tpl-lib-btn',
-                  href: libraryContact.indexOf('@') > 0 && libraryContact.indexOf('://') < 0
-                    ? 'mailto:' + libraryContact
-                    : libraryContact,
-                  target: libraryContact.indexOf('://') > 0 ? '_blank' : undefined,
-                  rel: 'noopener noreferrer',
-                }, t('templates.getLibraryBtn'))
-              : h('span', { className: 'spps-tpl-lib-btn spps-tpl-lib-btn-off' }, t('templates.getLibraryBtn')),
-            h('span', { className: 'spps-tpl-lib-note' }, t('templates.getLibraryNote')),
-            library.note ? h('span', { className: 'spps-tpl-lib-note' }, String(library.note)) : null)
-        : null;
-      const [query, setQuery] = React.useState('');
-      const [availOnly, setAvailOnly] = React.useState(false);
+        return () => { cancelled = true; };
+      }, [probeVersion]);
+      const all = React.useMemo(() => imported.map(item => ({ ...templateIndex(item), status: 'imported' })).concat(
+        TEMPLATE_CATALOG.map(item => ({
+          ...item,
+          status: !item.path ? 'missing' : !isTemplateSource(item.path) ? 'unsupported'
+            : probe.map[item.path] === true ? 'present' : probe.map[item.path] === false ? 'missing' : 'unknown',
+        }))), [imported, probe.map]);
+      const families = React.useMemo(() => [...new Set(all.flatMap(item => item.style_tags || []))]
+        .sort((a, b) => a.localeCompare(b, 'zh')), [all]);
+      const usableCount = all.filter(item => item.status === 'present' || item.status === 'imported').length;
+      const [filters, setFilters] = React.useState(() => {
+        const saved = readLocal(TEMPLATE_FILTERS);
+        return Object.fromEntries(Object.entries(FILTER_DEFAULTS).map(([key, value]) =>
+          [key, typeof saved?.[key] === 'string' ? saved[key] : value]));
+      });
+      React.useEffect(() => { writeLocal(TEMPLATE_FILTERS, filters); }, [filters]);
+      const setFilter = (key, value) => setFilters(prev => ({ ...prev, [key]: value }));
+      const importFile = () => fileRef.current?.click();
+      const alternatives = () => h('div', { className: 'spps-fx-btns' },
+        h('button', { type: 'button', className: 'spps-btn', onClick: importFile }, t('templates.import')),
+        h('button', { type: 'button', className: 'spps-chip', onClick: props.onFree }, t('templates.none')));
+      const selectFilter = (key, options) => h('select', {
+        className: 'spps-filter-select', value: filters[key], 'aria-label': t('templates.filter.' + key),
+        onChange: e => setFilter(key, e.target.value),
+      }, h('option', { value: '' }, t('templates.filter.' + key)),
+      ...options.map(([value, label]) => h('option', { key: value, value }, label)));
       const [sel, setSel] = React.useState(null);
       const [copied, setCopied] = React.useState(false);
       const [favs, setFavs] = React.useState(() => loadFav());
@@ -1269,22 +1618,24 @@ window.__ModuleLoader__.load({
         });
       };
       const visible = React.useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return all.filter((x) => {
-          if (availOnly && !x.available) return false;
-          if (!q) return true;
-          const hay = [x.id, x.name, (x.style_tags || []).join(' '), (x.keywords || []).join(' ')]
-            .join(' ').toLowerCase();
-          return hay.indexOf(q) !== -1;
-        });
-      }, [query, availOnly]);
-      const cur = all.find((x) => x.id === sel) || null;
-      const prompt = cur ? [
+        const words = filters.query.normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean);
+        return all.filter(item =>
+          (!filters.mode || item.mode === filters.mode) &&
+          (!filters.pages || pageRange(item.pages) === filters.pages) &&
+          (!filters.family || item.style_tags?.includes(filters.family)) &&
+          (!filters.availability || item.status === filters.availability ||
+            (filters.availability === 'usable' && ['present', 'imported'].includes(item.status))) &&
+          words.every(word => item.searchText.includes(word)));
+      }, [all, filters]);
+      const cur = visible.find((x) => x.id === sel) || null;
+      const detail = useSelectedDetail(cur?.id);
+      const canFill = cur && ['present', 'imported'].includes(cur.status);
+      const prompt = canFill ? [
         '请用 smart-ppt-designer 技能做这份 PPT，走【模板填充模式】。',
         '',
         '【材料】<在此粘贴简报 / 参考稿路径 / 主题>',
         '【模板】' + cur.id + ' · ' + cur.name,
-        '【原文件】' + cur.path,
+        cur.imported ? '【原文件】请使用我随会话上传的原件 ' + cur.name + '。' : '【原文件】' + cur.path,
         '【模式字段】design_brief.template_mode = "fill"；design_brief.user_template = "' + cur.id + '"',
         '',
         '按 references/user-templates.md 六步执行：',
@@ -1311,19 +1662,11 @@ window.__ModuleLoader__.load({
         h('div', { className: 'spps-notice' }, t('templates.hint')),
         h('div', { className: 'spps-toolbar' },
           h('input', {
-            className: 'spps-search', type: 'search', value: query,
+            className: 'spps-search', type: 'search', value: filters.query,
             placeholder: t('templates.search'), 'aria-label': t('templates.search'),
-            onChange: (e) => setQuery(e.target.value),
+            onChange: e => setFilter('query', e.target.value),
           }),
-          h('button', {
-            type: 'button', className: 'spps-chip',
-            'data-active': String(availOnly),
-            onClick: () => setAvailOnly(!availOnly),
-          }, t('templates.available')),
-          h('button', {
-            type: 'button', className: 'spps-btn spps-btn-import',
-            onClick: () => fileRef.current && fileRef.current.click(),
-          }, t('templates.import')),
+          h('button', { type: 'button', className: 'spps-btn', onClick: importFile }, t('templates.import')),
           h('input', {
             ref: fileRef, type: 'file', accept: '.pptx,.pptm,.potx,.ppsm,.ppsx',
             style: { display: 'none' },
@@ -1373,29 +1716,29 @@ window.__ModuleLoader__.load({
               onChange: (e) => toggleDeep(e.target.checked),
             }),
             h('span', null, t('digest.deep'))),
-          h('span', { className: 'spps-count' }, t('templates.count')
-            .replace('95 份用户模板', String(all.length) + ' 份用户模板')
-            .replace('95 user templates', String(all.length) + ' user templates')
-            .replace('本机可用 95 份', '本机可用 ' + usableCount + ' 份')
-            .replace('95 available locally', usableCount + ' available locally'))),
-        favs.length > 0 ? h('div', { className: 'spps-favbar' },
-          h('span', null, t('fav.bar').replace('{n}', String(favs.length))),
-          h('button', { type: 'button', onClick: () => { setQuery(''); } }, t('fav.clear'))
-        ) : null,
+          h('button', { type: 'button', className: 'spps-chip', disabled: probe.state === 'loading',
+            onClick: () => setProbeVersion(v => v + 1) }, t('templates.recheck'))),
+        h('div', { className: 'spps-toolbar spps-template-filters' },
+          selectFilter('mode', [['light', t('filter.light')], ['dark', t('filter.dark')], ['unknown', t('templates.modeUnknown')]]),
+          selectFilter('pages', [['short', '1–10'], ['medium', '11–20'], ['long', '21+'], ['unknown', t('templates.modeUnknown')]]),
+          selectFilter('family', families.map(name => [name, name])),
+          selectFilter('availability', ['usable', 'present', 'imported', 'missing', 'unsupported', 'unknown'].map(status =>
+            [status, t('templates.status.' + status)])),
+          h('button', { type: 'button', className: 'spps-chip', onClick: () => setFilters(FILTER_DEFAULTS) }, t('templates.reset'))),
+        h('p', { className: 'spps-count', role: 'status' },
+          t('templates.matches').replace('{n}', visible.length).replace('{total}', all.length)),
         importErr ? h('div', { className: 'spps-notice spps-import-err' }, importErr) : null,
-        noLocalTemplates
+        !usableCount && probe.state !== 'loading'
           ? h('div', { className: 'spps-notice spps-tpl-blank' },
-              h('strong', null, t('templates.bundledOnly')),
-              h('div', null, t('templates.emptyBundled')),
-              h('div', { className: 'spps-tpl-blank-hint' }, t('templates.importHint')),
-              libraryEntry)
+              h('strong', null, t(probe.state === 'failed' ? 'templates.checkFailed' : 'templates.bundledOnly')),
+              h('div', null, t('templates.emptyBundled')), alternatives())
           : null,
         h('div', { className: 'spps-tpl-grid' }, visible.length === 0
           ? h('div', { className: 'spps-empty' }, t('templates.empty'))
           : visible.map((x) => {
               const isFav = favs.includes(x.id);
-              return h('button', {
-                key: x.id, type: 'button', className: 'spps-tpl',
+              return h('div', { key: x.id, className: 'spps-tpl-wrap' }, h('button', {
+                type: 'button', className: 'spps-tpl',
                 'data-active': String(sel === x.id),
                 onClick: () => { setSel(sel === x.id ? null : x.id); setCopied(false); },
               },
@@ -1405,20 +1748,24 @@ window.__ModuleLoader__.load({
                   onError: (e) => { e.currentTarget.style.display = 'none'; e.currentTarget.parentNode.dataset.noprev = 'true'; },
                 }),
                 h('span', { className: 'spps-tpl-noprev' }, t('templates.noPreview'))),
-              h('span', { className: 'spps-card-fav', 'data-on': String(isFav),
-                title: t('fav.toggle'), 'aria-label': t('fav.toggle'), role: 'button', tabIndex: 0,
-                onClick: (e) => { e.stopPropagation(); toggleFav(x.id); } }, isFav ? '\u2605' : '\u2606'),
               h('div', { className: 'spps-tpl-body' },
                 h('div', { className: 'spps-tpl-top' },
                   h('span', { className: 'spps-fx-name' }, x.name),
                   h('span', { className: 'spps-tpl-pages' },
                   (typeof x.pages === 'number' && x.pages > 0 ? x.pages : '\u2014') + ' ' + t('templates.pagesUnit'))),
+                h('div', { className: 'spps-template-meta' },
+                  h('span', { className: 'spps-source-status', 'data-status': x.status }, t('templates.status.' + x.status)),
+                  (x.style_tags || []).slice(0, 2).join(' / ')),
                 h('div', { className: 'spps-tpl-swatches' },
                   (x.theme_colors || []).slice(0, 5).map((c, k2) =>
                     h('span', { key: k2, style: { background: '#' + c } }))))
+              ),
+              h('button', { type: 'button', className: 'spps-card-fav', 'data-on': String(isFav),
+                title: t('fav.toggle'), 'aria-label': t('fav.toggle'), 'aria-pressed': isFav,
+                onClick: () => toggleFav(x.id) }, isFav ? '★' : '☆')
               );
             })),
-        cur ? h('div', { className: 'spps-tpl-detail' },
+        cur ? h('div', { className: 'spps-tpl-detail', ref: detail },
           h('div', { className: 'spps-tpl-detail-prev' }, h('img', { src: previewUrl(cur), alt: cur.name, onError: (e) => { e.currentTarget.parentNode.style.display = 'none'; } })),
           h('h3', null, cur.id + ' · ' + cur.name),
           h('p', null, t('templates.pages') + '：' + (cur.pages || '—') + '　' +
@@ -1428,7 +1775,11 @@ window.__ModuleLoader__.load({
           h('p', null, t('templates.fonts') + '：' + (cur.theme_fonts || []).join(' / ')),
           h('p', null, t('templates.colors') + '：' +
             (cur.theme_colors || []).slice(0, 8).map((c) => '#' + c).join(' ')),
-          h('p', { className: 'spps-fx-path' }, t('templates.path') + '：' + cur.path),
+          h('p', { className: 'spps-source-status', 'data-status': cur.status }, t('templates.status.' + cur.status)),
+          cur.status === 'unsupported' ? h('p', { className: 'spps-notice' }, t('templates.convert')) : null,
+          canFill ? h('div', null,
+          cur.imported ? h('p', { className: 'spps-notice' }, t('templates.attachOriginal'))
+            : h('p', { className: 'spps-fx-path' }, t('templates.path') + '：' + cur.path),
           h('p', { className: 'spps-warn' }, t('templates.coverAsk')),
           h('label', { className: 'spps-label', htmlFor: 'spps-tpl-prompt' }, t('templates.preview')),
           h('textarea', {
@@ -1439,21 +1790,465 @@ window.__ModuleLoader__.load({
           h('div', { className: 'spps-fx-btns' },
             h('button', { type: 'button', className: 'spps-btn', onClick: copy },
               t('templates.pick')),
-            h('button', {
-              type: 'button', className: 'spps-chip',
-              onClick: () => {
-                const msg = '这份 PPT 不用模板，走自由生成（template_mode: "free"）。'
-                  + '请按 smart-ppt-designer 13 步工作流，从素材库检索风格自由设计版式；'
-                  + '不写 user_template，不照搬任何现成模板。';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                  navigator.clipboard.writeText(msg);
-                }
-                setSel(null); setCopied(false);
-              },
-            }, t('templates.none')),
-            copied ? h('span', { className: 'spps-btn-status' }, t('action.copied')) : null)
+            h('button', { type: 'button', className: 'spps-chip', onClick: props.onFree }, t('templates.none')),
+            copied ? h('span', { className: 'spps-btn-status' }, t('action.copied')) : null))
+          : alternatives()
         ) : h('div', { className: 'spps-empty' }, t('templates.selectHint'))
       );
+    }
+
+    const OUTLINE_KEY = 'spps.outline.v1';
+    const OUTLINE_SCHEMA = 'spps-outline/v1';
+    const MAX_OUTLINE = 60;
+
+    function outlineRow(title = '', claim = '', evidence = '') {
+      return { id: globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2), title, claim, evidence };
+    }
+
+    function readOutline(value) {
+      if (value?.schema !== OUTLINE_SCHEMA || typeof value.title !== 'string' ||
+          typeof value.audience !== 'string' || !Array.isArray(value.slides) || value.slides.length > MAX_OUTLINE ||
+          !value.slides.every(page => page && ['title', 'claim', 'evidence'].every(key => typeof page[key] === 'string'))) return null;
+      return { title: value.title.slice(0, 200), audience: value.audience.slice(0, 500),
+        slides: value.slides.map(page => outlineRow(page.title.slice(0, 200), page.claim.slice(0, 600), page.evidence.slice(0, 1000))) };
+    }
+
+    function outlineDocument(draft) {
+      return { schema: OUTLINE_SCHEMA, title: draft.title.trim(), audience: draft.audience.trim(),
+        slides: draft.slides.map(page => ({ title: page.title.trim(), claim: page.claim.trim(), evidence: page.evidence.trim() })) };
+    }
+
+    const YA_STYLE = [
+      '视觉基准为《药安管家》挑战杯答辩稿。沿用结构和视觉特征，所有项目名称、数字、照片、标识和证据取自本任务授权材料。',
+      '墨绿 #103D21 作标题和重点，#4C7050 作辅助，暖白/薄绿 #EAF2EB 为底，哑金仅强调节点。中文正文用宋体或有中文覆盖的衬线字体，短结论可用楷体，数字用清晰衬线体；对比不足用深字。',
+      '16:9。内页左上短页签、顶部章节导航突出当前章节，下一行用一句结论建立焦点。封面与结尾呼应，书法主标配有来源且贴合主题的独立主视觉。',
+      '内页采用高密度组织：主证据占视觉中心，配 3–5 个信息模块。用小标签、指标、箭头、线、证据图、图注组织细节；参照稿的内页有 71–114 个对象，中位数约 88，按内容接近这个密度。严禁重复元素填数，照片、数字、文字和图表分层，保持能编辑的内容为原生对象。',
+      '让对比、流程、实证、价格和路线各使用适合自己的构图。同一指标的标题、图表和表格绑定同一来源。用结论、图例和底部行动/口径收束。',
+    ];
+    const VISUAL_DRAFT = 'spps.visualSample.v1';
+    const OUTLINE_CONFIRM = 'spps.confirmedOutline.v1';
+
+    function outlineStamp(outline) {
+      let hash = 2166136261;
+      for (const char of JSON.stringify(outline)) hash = Math.imul(hash ^ char.codePointAt(0), 16777619);
+      return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function samplePages(outline) {
+      if (outline.slides.length < 2) return [{ page: 1, role: 'cover' }];
+      if (outline.slides.length === 2) return [{ page: 1, role: 'cover' }, { page: 2, role: 'evidence' }];
+      let evidence = outline.slides.findIndex((p, i) => i > 0 &&
+        /数据|图表|调研|实证|试点|财务|测算|统计|对比/.test([p.title, p.evidence, p.claim].join(' ')));
+      if (evidence < 1) evidence = 2;
+      return [{ page: 1, role: 'cover' }, { page: evidence === 1 ? 3 : 2, role: 'content' },
+        { page: evidence + 1, role: 'evidence' }];
+    }
+
+    function sampleInstruction(outline, samples, name) {
+      return [
+        '只生成供确认的代表页样张。使用 smart-ppt-designer 原生生成链，按下列视觉基准制作。',
+        ...YA_STYLE,
+        '按下面代表页选取结果生成样张，一项一页，顺序严格为给定顺序。page 是原大纲的页序号。',
+        '数据页保留原生图表。缺真实数据时改用已提供的可核对证据，明确缺口，不编造。',
+        '在工作区为本稿建立独立目录，将样张保存为 ' + name + '，保留对应的 sample-plan.json、视觉系统和素材，并返回样张的绝对路径。等我在工作台确认后再生成全稿。',
+        JSON.stringify({ outline, samples }, null, 2),
+      ].join('\n');
+    }
+
+    async function loadVisualPreview(path) {
+      const response = await fetch('/smart-ppt-studio/preview', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Render failed');
+      return result;
+    }
+
+    function visualPageUrl(key, page) {
+      return '/smart-ppt-studio/preview-asset?k=' + encodeURIComponent(key) + '&n=' + page;
+    }
+
+    const DRAW_XML = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+    const SLIDE_XML = 'http://schemas.openxmlformats.org/presentationml/2006/main';
+    const xmlChildren = (node, ns, tag) => node ? Array.from(node.getElementsByTagNameNS(ns, tag)) : [];
+    const xmlChild = (node, ns, tag) => xmlChildren(node, ns, tag)[0];
+
+    function slideVisuals(xml, width, height) {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      const tree = xmlChild(doc, SLIDE_XML, 'spTree');
+      if (!tree) return null;
+      const objectCount = ['sp', 'pic', 'graphicFrame', 'cxnSp'].reduce((n, tag) => n + xmlChildren(tree, SLIDE_XML, tag).length, 0);
+      const titles = [];
+      for (const node of Array.from(tree.children).filter(node => node.localName === 'sp')) {
+        const body = xmlChild(node, SLIDE_XML, 'txBody');
+        const title = xmlChildren(body, DRAW_XML, 't').map(el => el.textContent).join('').trim().replace(/\s+/g, ' ');
+        if (title.length < 3 || title.length > 100 || !/\p{L}{2}/u.test(title)) continue;
+        const xfrm = xmlChild(xmlChild(node, SLIDE_XML, 'spPr'), DRAW_XML, 'xfrm');
+        const offset = xmlChild(xfrm, DRAW_XML, 'off');
+        const extent = xmlChild(xfrm, DRAW_XML, 'ext');
+        if (!offset || !extent || xfrm.getAttribute('rot') || xfrm.getAttribute('flipV')) continue;
+        const x = Number(offset.getAttribute('x')) / width;
+        const y = Number(offset.getAttribute('y')) / height;
+        const w = Number(extent.getAttribute('cx')) / width;
+        const h = Number(extent.getAttribute('cy')) / height;
+        if (x < 0 || y < 0 || x + w > 1.01 || y + h > 1.01 || w < .12 || h <= 0 || y > .83) continue;
+        const ph = xmlChild(node, SLIDE_XML, 'ph')?.getAttribute('type');
+        const priority = ph === 'title' || ph === 'ctrTitle';
+        const runs = [...xmlChildren(body, DRAW_XML, 'rPr'), ...xmlChildren(body, DRAW_XML, 'defRPr')];
+        const point = Math.max(0, ...runs.map(run => Number(run.getAttribute('sz')) / 100));
+        if (point < 20 && !priority) continue;
+        const colors = [...new Set(runs.map(run => xmlChild(xmlChild(run, DRAW_XML, 'solidFill'), DRAW_XML, 'srgbClr')?.getAttribute('val'))
+          .filter(hex => /^[0-9a-f]{6}$/i.test(hex || '')))];
+        if (colors.length !== 1 || !point) continue;
+        titles.push({ title, x, y, w, h, point, hex: colors[0], priority });
+      }
+      titles.sort((a, b) => Number(b.priority) - Number(a.priority) || b.point - a.point || a.y - b.y);
+      return { objectCount, title: titles[0] };
+    }
+
+    function lightness(r, g, b) {
+      const channel = value => value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4;
+      return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
+    }
+
+    async function estimatedContrast(url, target) {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.min(800, image.naturalWidth);
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * canvas.width / image.naturalWidth));
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const foreground = target.hex.match(/../g).map(value => parseInt(value, 16));
+      const fg = lightness(...foreground);
+      const samples = [];
+      const unlikeText = [];
+      for (let row = 0; row < 6; row += 1) {
+        for (let col = 0; col < 14; col += 1) {
+          const x = Math.round((target.x + target.w * (col + .5) / 14) * (canvas.width - 1));
+          const y = Math.round((target.y + target.h * (row + .5) / 6) * (canvas.height - 1));
+          const rgb = ctx.getImageData(x, y, 1, 1).data;
+          const luminance = lightness(rgb[0], rgb[1], rgb[2]);
+          samples.push(luminance);
+          if (Math.max(...foreground.map((n, i) => Math.abs(n - rgb[i]))) >= 12) unlikeText.push(luminance);
+        }
+      }
+      const background = unlikeText.length >= samples.length / 2 ? unlikeText : samples;
+      background.sort((a, b) => a - b);
+      const bg = background[Math.floor(background.length / 2)];
+      return (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05);
+    }
+
+    async function renderedVisuals(path, render) {
+      const res = await fetch('/smart-ppt-studio/title-contrast', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path, key: render.key }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok || data.total !== render.slides) throw new Error(data.error || 'Page order could not be matched');
+      const pages = [];
+      for (const item of data.slides) {
+        const visual = item.xml && slideVisuals(item.xml, data.width, data.height);
+        if (!visual) continue;
+        const contrast = visual.title
+          ? await estimatedContrast(visualPageUrl(render.key, item.page), visual.title).catch(() => null)
+          : null;
+        pages.push({ page: item.page, ...visual, contrast });
+      }
+      return { pages, total: data.total };
+    }
+
+    function ContrastResults({ result, t, onPage }) {
+      const checked = result.pages.filter(page => page.contrast !== null);
+      const weak = checked.filter(page => page.contrast < 3);
+      return h('div', { className: 'spps-visual-results' },
+        h('p', { role: 'status' }, t('visual.coverage').replace('{n}', checked.length).replace('{total}', result.total)),
+        weak.length ? h('ul', { className: 'spps-qa-list' }, weak.map(page =>
+          h('li', { key: page.page, className: 'spps-qa-item', 'data-level': 'warning' },
+            h('div', { className: 'spps-qa-item-head' },
+              h('strong', null, t('visual.weak').replace('{n}', page.page) + ' · ' + page.contrast.toFixed(1) + ':1'),
+              onPage ? h('button', { type: 'button', className: 'spps-chip',
+                onClick: () => onPage(page.page) }, t('qa.jump').replace('{n}', page.page)) : null),
+            h('p', null, page.title.title), h('p', null, t('visual.advice')))))
+          : checked.length ? h('p', null, t('visual.noWarning')) : null);
+    }
+
+    function ReportContrast({ path, t, onPage }) {
+      const [result, setResult] = React.useState(null);
+      const [status, setStatus] = React.useState('');
+      const run = async () => {
+        setResult(null); setStatus('loading');
+        try {
+          setResult(await renderedVisuals(path, await loadVisualPreview(path)));
+          setStatus('');
+        } catch { setStatus('failed'); }
+      };
+      return h('div', { className: 'spps-workflow-instruction' },
+        h('button', { type: 'button', className: 'spps-chip', disabled: status === 'loading', onClick: run },
+          t(status === 'loading' ? 'preview.rendering' : 'visual.run')),
+        status === 'failed' ? h('p', { role: 'alert' }, t('visual.failed')) : null,
+        result ? h(ContrastResults, { result, t, onPage }) : null);
+    }
+
+    function SampleReview({ outline, t }) {
+      const token = outlineStamp(outline);
+      const name = 'spps-visual-sample-' + token + '.pptx';
+      const samples = samplePages(outline);
+      const [path, setPath] = React.useState(() => {
+        const saved = readLocal(VISUAL_DRAFT);
+        return saved?.token === token && typeof saved.path === 'string' ? saved.path : '';
+      });
+      const [render, setRender] = React.useState(null);
+      const [visual, setVisual] = React.useState(null);
+      const [status, setStatus] = React.useState('');
+      const [ready, setReady] = React.useState({});
+      const [approved, setApproved] = React.useState(null);
+      React.useEffect(() => { writeLocal(VISUAL_DRAFT, { token, path }); }, [token, path]);
+
+      const review = async () => {
+        setApproved(null); setRender(null); setVisual(null); setReady({}); setStatus('loading');
+        try {
+          let file = path.trim().replace(/^["']|["']$/g, '');
+          if (!file) {
+            const r = await fetch('/smart-ppt-studio/decks');
+            const d = await r.json();
+            file = d.decks?.find(deck => deck.name === name)?.path;
+          }
+          if (!file || file.split(/[\\/]/).pop().toLowerCase() !== name) throw new Error();
+          const result = await loadVisualPreview(file);
+          if (result.slides !== samples.length) throw new Error();
+          setRender(result); setPath(result.path);
+          const inspected = await renderedVisuals(result.path, result).catch(() => null);
+          setVisual(inspected); setStatus('');
+        } catch { setStatus('failed'); }
+      };
+      const approve = async () => {
+        setApproved(null); setStatus('loading');
+        try {
+          const current = await loadVisualPreview(render.path);
+          if (current.key !== render.key) { setRender(null); setVisual(null); setReady({}); throw new Error(); }
+          setApproved({ path: current.path, size: current.size, mtimeMs: current.mtimeMs, samples });
+          setStatus('');
+        } catch { setStatus('failed'); }
+      };
+      const roles = samples.map(s => t('visual.' + s.role) + ' · ' + outline.slides[s.page - 1].title);
+      return h('section', { className: 'spps-workflow-instruction', 'aria-label': t('visual.title') },
+        h('h2', { className: 'spps-h2' }, t('visual.title')),
+        h('p', null, t('visual.standard')),
+        h('ol', null, roles.map(role => h('li', { key: role }, role))),
+        h(PromptHandoff, { text: sampleInstruction(outline, samples, name), t }),
+        h('label', { className: 'spps-workflow-field' }, t('visual.path'),
+          h('input', { className: 'spps-input', value: path, placeholder: name, disabled: status === 'loading',
+            onChange: e => { setPath(e.target.value); setApproved(null); setRender(null); setVisual(null); setReady({}); } })),
+        h('button', { type: 'button', className: 'spps-btn', disabled: status === 'loading', onClick: review }, t('visual.load')),
+        status === 'loading' ? h('span', { role: 'status' }, t('preview.rendering')) : null,
+        status === 'failed' ? h('p', { role: 'alert', className: 'spps-warn' }, t('visual.sampleFailed').replace('{name}', name)) : null,
+        render ? h('div', null,
+          h('div', { className: 'spps-visual-samples' }, roles.map((role, index) => {
+            const page = index + 1;
+            const url = visualPageUrl(render.key, page);
+            const count = visual?.pages.find(x => x.page === page)?.objectCount;
+            return h('figure', { key: page }, h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' },
+              h('img', { alt: role, src: url, onLoad: () => setReady(prev => ({ ...prev, [page]: true })),
+                onError: () => { setReady(prev => ({ ...prev, [page]: false })); setStatus('failed'); } })),
+              h('figcaption', null, role, typeof count === 'number' ? ' · ' + t('visual.objects').replace('{n}', count) : ''));
+          })),
+          visual ? h(ContrastResults, { result: visual, t }) : null,
+          h('button', { type: 'button', className: 'spps-btn', onClick: approve,
+            disabled: status === 'loading' || !roles.every((_, i) => ready[i + 1]) }, t('visual.approve'))) : null,
+        approved ? h('div', null, h('h2', { className: 'spps-h2' }, t('visual.build')),
+          h(PromptHandoff, { text: generationInstruction(outline, approved), t })) : null);
+    }
+
+    function generationInstruction(outline, approved) {
+      return [
+        '用 smart-ppt-designer 9.0.8 技能，按我已确认的逐页大纲生成原生可编辑 PPTX。',
+        '我已在工作台确认代表页。先用 Node fs.stat 核对样张的 mtimeMs 和 size，与已确认版本不符时先停止并请我重新确认。',
+        '沿用确认样张的布局规则、视觉系统、字体、导航与素材处理。样张目录的 sample-plan.json 可作为实现参考。',
+        ...YA_STYLE,
+        '已确认样张 JSON', JSON.stringify(approved, null, 2),
+        '按给定顺序、页数和每页核心结论设计。必要的数据和来源请从我随会话提供的材料核实，缺材料时先指出，不编造。',
+        '使用技能现有页面计划格式（candidates[].slides），先用 validate_plan.py 校验，再由 build_pptx.js 构建选定方案。',
+        '在工作区为这份稿件创建独立目录，保留 deck.pptx、完整 plan.json 和 spps-project.json。',
+        'spps-project.json 写入 {"schema":"spps-project/v1","deck":"deck.pptx","plan":"plan.json","candidate":"A"}；candidate 用实际候选方案替换。',
+        '对最终 deck.pptx 运行 detect_layout.py，在同目录生成 check_report.json 和 check_report.md。交付时给出稿件、计划和报告路径。',
+        '', '我确认的大纲 JSON', JSON.stringify(outline, null, 2),
+      ].join('\n');
+    }
+
+    function revisionInstruction(task, extra) {
+      const lines = [
+        '用 smart-ppt-designer 9.0.8 技能修订原生 PPTX 的指定页，并另存修订稿。',
+        '任务 JSON', JSON.stringify({
+          original: task.deck, page: task.issue.slide,
+          issue: { kind: task.issue.kind, element: task.issue.element, detail: task.issue.detail, advice: task.issue.advice },
+          requestedChanges: extra.trim(), project: task.project,
+          replacementScript: task.script, workspace: task.workspace,
+        }, null, 2), '',
+        '如果没有匹配的原计划，先根据我提供的文件确认原 plan.json 和候选方案。无法确认时，先问我，避免猜测和覆盖原稿。',
+        '保留原稿和原计划。复制原计划到新修订目录，只修改当前候选方案中目标序号的 slide 条目。保留 slide_id、slide_type、section_name、layout_template，保持页数、页序及其他字段不变。',
+        '先对修订计划运行 validate_plan.py，再用 build_pptx.js 和原候选方案临时重建。临时稿和构建日志放在修订目录的临时子目录。',
+        '调用任务 JSON 中 replacementScript 对应的 Python 脚本。参数为 --original 原稿 --rebuilt 临时重建稿 --original-plan 原计划 --edited-plan 修订计划 --candidate 原方案 --page 目标页序号 --out 修订目录/deck.pptx。',
+        '如果脚本报无法安全替换，请说明具体原因，保留原稿；不要用整份重建稿冒充单页修改。',
+        '在修订目录保留修改后的 plan.json，写入 spps-project.json（schema 为 spps-project/v1，deck 为 deck.pptx，plan 为 plan.json，candidate 为实际方案）。',
+        '用 detect_layout.py 对最终修订稿生成同目录的 check_report.json 和 check_report.md，复查该页对应问题。交付新稿与报告路径。',
+      ];
+      if (task.stale) lines.push('原报告比稿件旧，修改前先重新检测，并确认该页问题仍然存在。');
+      return lines.join('\n');
+    }
+
+    function PromptHandoff({ text, t }) {
+      const [status, setStatus] = React.useState('');
+      React.useEffect(() => { setStatus(''); }, [text]);
+      const copy = async (reason = 'copied') => {
+        try { await navigator.clipboard.writeText(text); setStatus(reason); }
+        catch { setStatus('manual'); }
+      };
+      const send = () => {
+        const card = document.querySelector('[data-composer-card], [data-composer]');
+        const field = card?.matches('textarea') ? card : card?.querySelector('textarea');
+        if (!field || field.readOnly) { void copy(); return; }
+        if (field.value.trim() && field.value !== text) { void copy('busy'); return; }
+        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
+        if (!setter) { void copy(); return; }
+        setter.call(field, text);
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.focus();
+        setStatus('sent');
+      };
+      return h('div', { className: 'spps-workflow-instruction' },
+        h('label', { className: 'spps-workflow-field' }, t('handoff.label'),
+          h('textarea', { className: 'spps-area', readOnly: true, rows: 7, value: text })),
+        h('div', { className: 'spps-fx-btns' },
+          h('button', { type: 'button', className: 'spps-btn', onClick: send }, t('handoff.open')),
+          h('button', { type: 'button', className: 'spps-chip', onClick: () => copy() }, t('handoff.copy')),
+          status ? h('span', { role: 'status' }, t('handoff.' + status)) : null));
+    }
+
+    function OutlineBrowser({ t, framework }) {
+      const [draft, setDraft] = React.useState(() => readOutline(readLocal(OUTLINE_KEY)) ||
+        { title: '', audience: '', slides: [outlineRow()] });
+      const [confirmed, setConfirmed] = React.useState(() => {
+        const saved = readLocal(OUTLINE_CONFIRM);
+        return saved?.stamp === outlineStamp(outlineDocument(draft)) ? outlineDocument(draft) : null;
+      });
+      const [err, setErr] = React.useState('');
+      const [selected, setSelected] = React.useState(framework || '');
+      const fileRef = React.useRef(null);
+      const frameworks = STYLE_DATA.storylines?.frameworks || {};
+      React.useEffect(() => { writeLocal(OUTLINE_KEY, outlineDocument(draft)); }, [draft]);
+
+      const update = fn => {
+        setConfirmed(null);
+        writeLocal(OUTLINE_CONFIRM, null);
+        setErr('');
+        setDraft(fn);
+      };
+      const field = (label, value, change, limit, multiline = false) =>
+        h('label', { className: 'spps-workflow-field' }, t(label), h(multiline ? 'textarea' : 'input', {
+          className: multiline ? 'spps-area' : 'spps-input', value, maxLength: limit, rows: multiline ? 2 : undefined,
+          onChange: e => change(e.target.value),
+        }));
+      const change = (index, key, value) => update(prev => ({ ...prev, slides: prev.slides.map((page, i) =>
+        i === index ? { ...page, [key]: value } : page) }));
+      const move = (index, offset) => update(prev => {
+        const slides = prev.slides.slice();
+        const next = index + offset;
+        [slides[index], slides[next]] = [slides[next], slides[index]];
+        return { ...prev, slides };
+      });
+      const selectedFrame = frameworks[selected];
+      const frameworkRows = selectedFrame?.acts || [];
+      const appendFramework = () => {
+        update(prev => {
+          const slides = prev.slides.filter(page => page.title || page.claim || page.evidence);
+          const extra = frameworkRows.map(act => outlineRow(act.label, '', (act.must_have || []).join(' / ')));
+          return { ...prev, slides: slides.concat(extra).slice(0, MAX_OUTLINE) };
+        });
+      };
+      const confirm = () => {
+        const outline = outlineDocument(draft);
+        if (!outline.title || !outline.audience || !outline.slides.length ||
+            outline.slides.some(page => !page.title || !page.claim)) { setErr(t('outline.invalid')); return; }
+        setErr('');
+        writeLocal(OUTLINE_CONFIRM, { stamp: outlineStamp(outline) });
+        setConfirmed(outline);
+      };
+      const exportDraft = () => {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(outlineDocument(draft), null, 2)], { type: 'application/json' }));
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = 'spps-outline.json';
+        anchor.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      const importDraft = async event => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+          if (file.size > 300000) throw new Error();
+          const next = readOutline(JSON.parse((await file.text()).replace(/^\uFEFF/, '')));
+          if (!next) throw new Error();
+          const dirty = draft.title || draft.audience || draft.slides.some(page => page.title || page.claim || page.evidence);
+          if (!dirty || window.confirm(t('outline.importAsk'))) update(() => next);
+        } catch { setErr(t('outline.importError')); }
+      };
+
+      return h('section', { className: 'spps-workflow', 'aria-label': t('tab.outline') },
+        h('div', { className: 'spps-workflow-fields' },
+          field('outline.name', draft.title, title => update(prev => ({ ...prev, title })), 200),
+          field('outline.audience', draft.audience, audience => update(prev => ({ ...prev, audience })), 500)),
+        h('div', { className: 'spps-toolbar' },
+          h('select', { className: 'spps-filter-select', value: selected, 'aria-label': t('outline.framework'),
+              onChange: event => setSelected(event.target.value) },
+            h('option', { value: '' }, t('outline.framework')),
+            Object.entries(frameworks).map(([key, frame]) => h('option', { key, value: key }, frame.label))),
+          h('button', { type: 'button', className: 'spps-chip', disabled: !frameworkRows.length || draft.slides.length >= MAX_OUTLINE,
+            onClick: appendFramework }, t('outline.addFramework')),
+          h('button', { type: 'button', className: 'spps-chip', onClick: () => fileRef.current?.click() }, t('outline.import')),
+          h('button', { type: 'button', className: 'spps-chip', onClick: exportDraft }, t('outline.export')),
+          h('input', { type: 'file', accept: '.json,application/json', ref: fileRef, hidden: true, onChange: importDraft })),
+        h('ol', { className: 'spps-workflow-list' }, draft.slides.map((page, index) => h('li', { key: page.id, className: 'spps-workflow-row' },
+          h('div', { className: 'spps-qa-item-head' },
+            h('strong', null, t('qa.page').replace('{n}', index + 1)),
+            h('div', { className: 'spps-toolbar spps-workflow-controls' },
+              h('button', { type: 'button', className: 'spps-chip', disabled: index === 0, onClick: () => move(index, -1) }, t('outline.up')),
+              h('button', { type: 'button', className: 'spps-chip', disabled: index === draft.slides.length - 1, onClick: () => move(index, 1) }, t('outline.down')),
+              h('button', { type: 'button', className: 'spps-chip', onClick: () => update(prev =>
+                ({ ...prev, slides: prev.slides.filter((_, i) => i !== index) })) }, t('outline.remove')))),
+          h('div', { className: 'spps-workflow-fields' },
+            field('outline.pageTitle', page.title, value => change(index, 'title', value), 200),
+            field('outline.claim', page.claim, value => change(index, 'claim', value), 600, true),
+            field('outline.evidence', page.evidence, value => change(index, 'evidence', value), 1000, true))))),
+        h('div', { className: 'spps-fx-btns' },
+          h('button', { type: 'button', className: 'spps-chip', disabled: draft.slides.length >= MAX_OUTLINE,
+            onClick: () => update(prev => ({ ...prev, slides: prev.slides.concat(outlineRow()) })) }, t('outline.addSlide')),
+          h('button', { type: 'button', className: 'spps-btn', onClick: confirm }, t('outline.confirm'))),
+        err ? h('p', { className: 'spps-warn', role: 'alert' }, err) : null,
+        confirmed ? h(React.Fragment, null,
+          h('p', { className: 'spps-notice', role: 'status' }, t('outline.confirmed').replace('{n}', confirmed.slides.length)),
+          h(SampleReview, { key: outlineStamp(confirmed), outline: confirmed, t })) : null);
+    }
+
+    function RevisionBrowser({ t, task, onBack }) {
+      const [extra, setExtra] = React.useState('');
+      const [prepared, setPrepared] = React.useState(false);
+      if (!task) return h('p', { className: 'spps-empty' }, t('revision.empty'));
+      return h('section', { className: 'spps-workflow', 'aria-label': t('tab.revision') },
+        h('div', { className: 'spps-qa-item-head' },
+          h('h2', { className: 'spps-h2' }, task.name + ' · ' + t('qa.page').replace('{n}', task.issue.slide)),
+          h('button', { type: 'button', className: 'spps-chip', onClick: () => onBack(task.deck) }, t('revision.back'))),
+        h('div', { className: 'spps-qa-item', 'data-level': task.issue.level },
+          h('strong', null, task.issue.kind), h('p', null, task.issue.detail), h('p', null, task.issue.advice)),
+        h('p', { className: 'spps-notice' }, t(task.project ? 'revision.linked' : 'revision.unlinked')),
+        task.stale ? h('p', { className: 'spps-warn' }, t('revision.stale')) : null,
+        h('label', { className: 'spps-workflow-field' }, t('revision.instructions'),
+          h('textarea', { className: 'spps-area', rows: 3, value: extra, maxLength: 1600,
+            onChange: event => { setExtra(event.target.value); setPrepared(false); } })),
+        h('button', { type: 'button', className: 'spps-btn spps-workflow-action', onClick: () => setPrepared(true) }, t('revision.prepare')),
+        prepared ? h(PromptHandoff, { text: revisionInstruction(task, extra), t }) : null);
     }
 
     function CommandsView(props) {
@@ -1467,14 +2262,82 @@ window.__ModuleLoader__.load({
       );
     }
 
+    function CheckReport({ t, deck, onPage, onLatest, onRevise }) {
+      const [result, setResult] = React.useState(null);
+      const [version, setVersion] = React.useState(0);
+      const [limit, setLimit] = React.useState(80);
+      React.useEffect(() => {
+        const request = new AbortController();
+        setResult(null);
+        setLimit(80);
+        const path = '/smart-ppt-studio/check-report' + (deck ? '?deck=' + encodeURIComponent(deck) : '');
+        fetch(path, { signal: request.signal })
+          .then(response => response.json())
+          .then(data => { if (!request.signal.aborted) setResult(data); })
+          .catch(() => { if (!request.signal.aborted) setResult({ ok: false }); });
+        return () => request.abort();
+      }, [version, deck]);
+      const report = result?.report;
+      const levels = ['error', 'warning', 'info'];
+      const ordered = React.useMemo(() => (report?.issues || []).slice()
+        .sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level) || a.slide - b.slide), [report]);
+      return h('section', { 'aria-label': t('tab.qa') },
+        h('div', { className: 'spps-toolbar spps-qa-header' },
+          h('h2', { className: 'spps-h2' }, report?.deck || (deck ? deck.split(/[\\/]/).pop() : t('tab.qa'))),
+          deck ? h('button', { type: 'button', className: 'spps-chip', onClick: onLatest }, t('qa.latest')) : null,
+          h('button', { type: 'button', className: 'spps-chip', disabled: !result,
+            onClick: () => setVersion(v => v + 1) }, t('qa.refresh'))),
+        !result ? h('p', { role: 'status' }, t('qa.loading')) : !result.ok
+          ? h('p', { role: 'alert', className: 'spps-warn' }, result.error || t('qa.failed'))
+          : !report ? h('p', { className: 'spps-empty' }, t(deck ? 'qa.noDeckReport' : 'qa.empty'))
+          : h(React.Fragment, null,
+              report.stale ? h('p', { className: 'spps-notice' }, t('qa.stale')) : null,
+              report.deckPath ? h(ReportContrast, { key: report.deckPath + version, path: report.deckPath, t,
+                onPage: page => onPage(report.deckPath, page) }) : null,
+              h('div', { className: 'spps-qa-counts' }, levels.map(level =>
+                h('div', { key: level, className: 'spps-qa-count', 'data-level': level },
+                  h('span', null, t('qa.' + level)), h('strong', null, report.counts[level])))),
+              ordered.length === 0 ? h('p', { className: 'spps-empty' }, t('qa.none'))
+                : h('ul', { className: 'spps-qa-list' }, ordered.slice(0, limit).map((issue, i) =>
+                  h('li', { key: i, className: 'spps-qa-item', 'data-level': issue.level },
+                    h('div', { className: 'spps-qa-item-head' },
+                      h('div', null,
+                        h('span', { className: 'spps-qa-level' }, t('qa.' + issue.level)),
+                        h('strong', null, issue.kind)),
+                      issue.slide > 0 && report.deckPath
+                        ? h('div', { className: 'spps-toolbar spps-workflow-controls' },
+                            h('button', { type: 'button', className: 'spps-chip',
+                              onClick: () => onPage(report.deckPath, issue.slide) }, t('qa.jump').replace('{n}', issue.slide)),
+                            result.revisionScript ? h('button', { type: 'button', className: 'spps-chip',
+                              onClick: () => onRevise({ issue, deck: report.deckPath, name: report.deck,
+                                project: report.project, stale: report.stale, script: result.revisionScript, workspace: result.workspace }) }, t('revision.fix')) : null)
+                        : h('span', null, issue.slide ? t('qa.page').replace('{n}', issue.slide) : t('qa.global'))),
+                    h('p', null, [issue.element, issue.detail].filter(Boolean).join(' · ')),
+                    issue.advice ? h('p', { className: 'spps-qa-advice' }, issue.advice) : null))),
+              ordered.length > limit ? h('button', { type: 'button', className: 'spps-chip',
+                onClick: () => setLimit(n => n + 80) }, t('qa.more')) : null));
+    }
+
     function Panel(props) {
       const t = props.t;
       const [tab, setTab] = React.useState('styles');
+      const [previewTarget, setPreviewTarget] = React.useState(null);
+      const [reportDeck, setReportDeck] = React.useState(null);
+      const [outlineFramework, setOutlineFramework] = React.useState('');
+      const [revision, setRevision] = React.useState(null);
+      const openOutline = framework => { setOutlineFramework(framework); setTab('outline'); };
+      const openRevision = task => { setRevision(task); setTab('revision'); };
+      const openDeckReport = path => { setReportDeck(path); setTab('qa'); };
+      const openReportPage = (path, page) => {
+        setPreviewTarget({ path, page });
+        setTab('preview');
+      };
       const tabs = [
-        ['styles', t('tab.styles')], ['story', t('tab.story')],
+        ['styles', t('tab.styles')], ['story', t('tab.story')], ['outline', t('tab.outline')],
         ['rules', t('tab.rules')], ['workflow', t('tab.workflow')],
         ['commands', t('tab.commands')], ['effects', t('tab.effects')],
-        ['templates', t('tab.templates')], ['preview', t('tab.preview')],
+        ['templates', t('tab.templates')], ['preview', t('tab.preview')], ['qa', t('tab.qa')],
+        ...(revision ? [['revision', t('tab.revision')]] : []),
       ];
       return h('div', { className: 'spps-root' },
         h('style', null, CSS),
@@ -1490,17 +2353,19 @@ window.__ModuleLoader__.load({
           h('button', {
             key: key, type: 'button', className: 'spps-tab', role: 'tab',
             'data-active': String(tab === key), 'aria-selected': String(tab === key),
-            onClick: () => setTab(key),
+            onClick: () => { if (key !== tab) { setPreviewTarget(null); setReportDeck(null); } setTab(key); },
           }, label))),
         tab === 'styles' ? h(StyleBrowser, { t }) : null,
-        tab === 'story' ? h(StoryBrowser, { t }) : null,
-        tab === 'preview' ? h(PreviewBrowser, { t }) : null,
+        tab === 'story' ? h(StoryBrowser, { t, onOutline: openOutline }) : null,
+        tab === 'outline' ? h(OutlineBrowser, { t, framework: outlineFramework }) : null,
+        tab === 'revision' ? h(RevisionBrowser, { t, task: revision, onBack: openDeckReport }) : null,
+        tab === 'preview' ? h(PreviewBrowser, { t, target: previewTarget, onReport: openDeckReport }) : null,
+        tab === 'qa' ? h(CheckReport, { t, deck: reportDeck, onPage: openReportPage, onRevise: openRevision, onLatest: () => setReportDeck(null) }) : null,
         tab === 'rules' ? h(ListView, { t, keys: Array.from({ length: 29 }, (_, i) => 'rule.' + (i + 1)) }) : null,
         tab === 'workflow' ? h(ListView, { t, keys: Array.from({ length: 13 }, (_, i) => 'step.' + (i + 1)) }) : null,
         tab === 'commands' ? h(CommandsView, { t }) : null,
         tab === 'effects' ? h(EffectsBrowser, { t }) : null,
-        tab === 'templates' ? h(TemplateBrowser, { t }) : null,
-        h('div', { className: 'spps-foot' }, t('about.body'))
+        tab === 'templates' ? h(TemplateBrowser, { t, onFree: () => setTab('styles') }) : null,
       );
     }
 
