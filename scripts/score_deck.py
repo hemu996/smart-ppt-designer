@@ -223,6 +223,98 @@ def main() -> None:
     total += detail["国赛对齐度(20)"]
 
 
+    # ── v13 视觉层次体检（用户 2026-12-04 指定）─────────────────────────
+    # 静态检测看坐标与字号，看不出「画面太平 / 锚点不足 / 页型雷同 / 装饰无效」。
+    # 这里补四个维度，并挑出需要重写的最弱页。
+    V13 = {}
+    def _is_deco(e):
+        return str(e.get("role") or "") in ("decoration", "background") or \
+            (10 <= int(e.get("z_index") or 0) <= 19)
+
+    def _overlap_area(a, b):
+        ax, ay = float(a.get("x_in") or 0), float(a.get("y_in") or 0)
+        aw, ah = float(a.get("w_in") or 0), float(a.get("h_in") or 0)
+        bx, by = float(b.get("x_in") or 0), float(b.get("y_in") or 0)
+        bw, bh = float(b.get("w_in") or 0), float(b.get("h_in") or 0)
+        ox = max(0.0, min(ax + aw, bx + bw) - max(ax, bx))
+        oy = max(0.0, min(ay + ah, by + bh) - max(ay, by))
+        return ox * oy
+
+    flat_pages, weak_anchor, deco_press, page_signatures = [], [], [], []
+    for s in slides:
+        if not inner(s):
+            continue
+        sid = s.get("slide_id")
+        els = [e for e in (s.get("elements") or []) if isinstance(e, dict)]
+        content = [e for e in els if not _is_deco(e)]
+        decos = [e for e in els if _is_deco(e)]
+        texts = [e for e in els if e.get("type") == "text"]
+
+        # 1) 画面平：内容页元素太少 或 缺主视觉（无 image/chart/table/大字）
+        if s.get("slide_type") not in ("cover", "section_divider", "closing"):
+            has_hero = any(
+                (e.get("type") in ("image", "chart", "table")) or
+                (e.get("type") == "text" and float(e.get("font_pt") or 0) >= 24)
+                for e in content)
+            if len(content) < 6 or not has_hero:
+                flat_pages.append({"slide": sid, "content_elements": len(content),
+                                   "has_hero": has_hero})
+
+        # 2) 锚点不足：内容锚点 < 2
+        anchors = [e for e in content
+                   if str(e.get("role") or "") in ("title", "module_title", "data", "metric")
+                   or e.get("type") in ("chart", "table", "image")]
+        if len(anchors) < 2:
+            weak_anchor.append({"slide": sid, "anchors": len(anchors)})
+
+        # 3) 装饰压正文：装饰与文字重叠 > 0.15 平方英寸
+        pressed = []
+        for d in decos:
+            for t in texts:
+                if _overlap_area(d, t) > 0.15:
+                    pressed.append({"deco": str(d.get("role") or d.get("type")),
+                                    "text": str(t.get("text") or "")[:16]})
+                    break
+        if pressed:
+            deco_press.append({"slide": sid, "pressed": pressed[:3]})
+
+        # 4) 页型雷同：用元素类型序列做签名
+        sig = ",".join(sorted(str(e.get("type")) for e in els))
+        page_signatures.append({"slide": sid, "type": s.get("slide_type"), "sig": sig})
+
+    # 页型雷同：同一 slide_type 下签名完全相同的比例
+    from collections import defaultdict
+    by_type = defaultdict(list)
+    for p in page_signatures:
+        if p["type"] in ("cover", "section_divider", "closing"):
+            continue
+        by_type[p["type"]].append(p)
+    same_layout = []
+    for t, lst in by_type.items():
+        if len(lst) < 2:
+            continue
+        sigs = [x["sig"] for x in lst]
+        dup = len(sigs) - len(set(sigs))
+        if dup > 0:
+            same_layout.append({"type": t, "pages": len(lst), "identical": dup})
+
+    V13["画面平"] = {"pages": flat_pages, "count": len(flat_pages)}
+    V13["锚点不足"] = {"pages": weak_anchor, "count": len(weak_anchor)}
+    V13["装饰压正文"] = {"pages": deco_press, "count": len(deco_press)}
+    V13["页型雷同"] = {"groups": same_layout, "count": len(same_layout)}
+    V13["_note"] = ("画面平=内容页元素<6 或缺主视觉；锚点不足=内容锚点<2；"
+                    "装饰压正文=装饰与文字重叠>0.15in²；页型雷同=同类页元素签名完全一致")
+    detail["v13视觉层次"] = V13
+
+    # 把 v13 命中的页计入最弱页权重，交给重写环节
+    _v13_score = {}
+    for p in flat_pages:
+        _v13_score[p["slide"]] = _v13_score.get(p["slide"], 0) + 3
+    for p in weak_anchor:
+        _v13_score[p["slide"]] = _v13_score.get(p["slide"], 0) + 2
+    for p in deco_press:
+        _v13_score[p["slide"]] = _v13_score.get(p["slide"], 0) + 3
+
     # 最弱页：先按 detect 的 error/warning 命中页，再按元素数偏离
     weak = {}
     for i in issues:
@@ -235,6 +327,8 @@ def main() -> None:
         k = len([e for e in (s.get("elements") or []) if isinstance(e, dict)])
         dev = abs(k - floor) if dm == "vivid" else abs(k - 4)
         weak[s.get("slide_id")] = weak.get(s.get("slide_id"), 0) + (1 if dev >= 3 else 0)
+    for _k, _v in _v13_score.items():
+        weak[_k] = weak.get(_k, 0) + _v
     weakest = [{"slide": k, "weight": v} for k, v in sorted(weak.items(), key=lambda x: -x[1])][:int(sc.get("rewrite_weakest_n", 2))]
 
     # v9.0.2 评委审核四维度（规格 v9.3 L668）：视觉 AI 味 / 内容 AI 味 / 布局混乱 / 元素太少

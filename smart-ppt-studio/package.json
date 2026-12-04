@@ -1,6 +1,6 @@
 {
   "name": "@local/smart-ppt-studio",
-  "version": "1.12.0",
+  "version": "1.13.2",
   "type": "module",
   "description": "DeepSeek Harness PPT 设计台。19 套视觉系统、29 条红线、13 步工作流、32 条命令、22 个动效及学术导航、20 条配方、95 份模板目录。",
   "exports": {

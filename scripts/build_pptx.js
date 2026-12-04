@@ -634,7 +634,45 @@ function addImageEl(slide, el, extraDir) {
 function addImageFitEl(slide, pptx, el, extraDir, report, vs) {
   const p = resolveAsset(el.image_path, extraDir);
   if (!p) return false;
+
+  // v13.4 修（用户 2026-12-04 反馈封面两块浅色方块）：
+  // 整页背景图原来走 contain，图片比例与画布不符时左右各留白 1in+，
+  // 再用填补色去补 → 深色封面上必然露出浅色块。
+  // 正确做法：整页背景图直接 cover 裁切填满，根本不留白。
+  const isFullBleed = (el.image_role === 'background' || el.fill === 'cover' || el.cover_fill === true) &&
+    el.w_in >= cfg.canvas.width_in - 0.2;
+
   const size = readImageSize(p);
+  if (isFullBleed && size && size.w && size.h) {
+    const imgAspect = size.w / size.h;
+    const boxAspect = el.w_in / el.h_in;
+    // PptxGenJS 的 sizing.cover 会自己裁切；这里只用它，不再画填补贴片
+    slide.addImage({
+      path: p, x: el.x_in, y: el.y_in, w: el.w_in, h: el.h_in,
+      sizing: { type: 'cover', w: el.w_in, h: el.h_in },
+      ...animOpt(el),
+    });
+    report.image_fill = (report.image_fill || 0) + 1;
+    report._fullbleed = (report._fullbleed || 0) + 1;
+    return true;
+  }
+
+  // v13.4 修（用户 2026-12-04 截图：书法图两侧出现两块浅色方块）：
+  // 透明底 PNG（书法主标等）本身没有背景，两侧不需要填补——填了反而露出色块。
+  const isTransparentOverlay =
+    el.no_fill === true ||
+    el.skip_fill === true ||
+    /calligraph|shufa|书法/i.test(String(el.template || el.image_path || el.role || ''));
+  if (isTransparentOverlay) {
+    slide.addImage({
+      path: p, x: el.x_in, y: el.y_in, w: el.w_in, h: el.h_in,
+      sizing: { type: 'contain', w: el.w_in, h: el.h_in },
+      ...animOpt(el),
+    });
+    report.image_fill = (report.image_fill || 0) + 1;
+    return true;
+  }
+
   const boxAspect = el.w_in / el.h_in;
   if (!size || !size.w || !size.h) {
     slide.addImage({ path: p, x: el.x_in, y: el.y_in, w: el.w_in, h: el.h_in, ...animOpt(el) });
@@ -647,17 +685,24 @@ function addImageFitEl(slide, pptx, el, extraDir, report, vs) {
   const imgH = imgW / imgAspect;
   const sideW = (el.w_in - imgW) / 2;
   const imgX = el.x_in + sideW;
-  const edge = cfg.toHex(vs.colors.secondary);
-  const bg = cfg.toHex(vs.colors.background);
+  // v13.3 修：图片比例不匹配时的两侧填补，原来一律用 secondary 色 + 20 透明度，
+  // 在深色封面上会露出一浅色方块（用户 2026-12-04 截图反馈）。
+  // 现在按页面明暗选：暗场用主色 em 底并压深透明度，亮场才用 secondary。
+  const darkPage = (vs.mode === 'dark') ||
+    // 封面若挂了整页背景图，按图的明暗判断（style_brief.background.brightness）
+    (el.brightness === 'dark');
+  const edge = darkPage ? cfg.toHex(vs.colors.primary) : cfg.toHex(vs.colors.secondary);
+  const bg = darkPage ? cfg.toHex(vs.colors.primary) : cfg.toHex(vs.colors.background);
+  const fbAlpha = darkPage ? 8 : 20;   // 暗场几乎全透明，只做过渡
   gradientRect(slide, pptx, report, {
     x: el.x_in, y: el.y_in, w: sideW, h: el.h_in, angle: 0,
     stops: [{ pos: 0, color: bg, alpha: 100 }, { pos: 100, color: edge, alpha: 100 }],
-    fallbackColor: edge, fallbackTransparency: 20,
+    fallbackColor: edge, fallbackTransparency: fbAlpha,
   });
   gradientRect(slide, pptx, report, {
     x: imgX + imgW, y: el.y_in, w: sideW, h: el.h_in, angle: 180,
     stops: [{ pos: 0, color: bg, alpha: 100 }, { pos: 100, color: edge, alpha: 100 }],
-    fallbackColor: edge, fallbackTransparency: 20,
+    fallbackColor: edge, fallbackTransparency: fbAlpha,
   });
   slide.addImage({ path: p, x: imgX, y: el.y_in + Math.max(0, (el.h_in - imgH) / 2), w: imgW, h: imgH, ...animOpt(el) });
   report.image_fill = (report.image_fill || 0) + 1;

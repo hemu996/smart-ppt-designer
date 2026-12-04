@@ -590,6 +590,16 @@ def validate_plan(plan: dict, cards: dict, cfg: dict, assets: dict, rep: Reporte
         db = {}
     # v9.0.2 视觉母题（规格 v9.3 L258-266）：3-5 种装饰性母题，1 主 + 2-4 次
     # ---- v9.0.6（官方 v9.9 前置功能，段落级合并）----
+    # 页内元素动画素材库（43 种，assets/animations/animations.json）
+    _am = db.get("animation_mode") if isinstance(db, dict) else None
+    _acfg = cfg.get("animation") or {}
+    _amodes = list(_acfg.get("modes") or ["none", "basic", "advanced"])
+    if _am is not None and str(_am) not in _amodes:
+        rep.error("design_brief.animation_mode",
+                  f"animation_mode 非法：{_am!r}（可选 {' / '.join(_amodes)}；默认 {_acfg.get('mode', 'basic')}）")
+    if isinstance(db, dict) and "animation_mode" not in db:
+        rep.info("design_brief.animation_mode",
+                 f"未声明 animation_mode，按包级默认 {_acfg.get('mode', 'basic')} 处理；生成前应先问用户要不要加动画")
     # 模板生成模式（free 自由生成 / fill 模板填充）
     _tm = db.get("template_mode") if isinstance(db, dict) else None
     if _tm is not None and str(_tm) not in ("free", "fill"):
@@ -621,6 +631,68 @@ def validate_plan(plan: dict, cards: dict, cfg: dict, assets: dict, rep: Reporte
     elif str(_utv or "").strip():
         rep.warn("design_brief.user_template",
                  f"已指定 user_template={_utv!r}，但 template_mode 不是 fill：模板不会生效")
+
+    # v9.0.3 动效配方库开关（沿用官方 v9.0.2 设计，默认关闭）：布尔校验 + 未声明提示
+    _ale = db.get("animation_library_enabled") if isinstance(db, dict) else None
+    if _ale is not None and not isinstance(_ale, bool):
+        rep.error("design_brief.animation_library_enabled",
+                  f"animation_library_enabled 必须是布尔值，当前 {_ale!r}")
+    if isinstance(db, dict) and "animation_library_enabled" not in db:
+        rep.info("design_brief.animation_library_enabled",
+                 "未声明 animation_library_enabled，按包级默认处理（默认关闭，即不使用 ppt-effects 动效配方）；要用请显式写 true")
+    # 开启时必须写明选了哪一条，且代号必须能在配方库里找到（防止写错或凭空编）
+    if _ale is True and isinstance(db, dict):
+        eff = db.get("animation_effect")
+        if not eff:
+            rep.error("design_brief.animation_effect",
+                      "已启用动效配方库，但未写 animation_effect；必须写明用户选的代号（效果1…效果10）")
+        else:
+            import os as _os
+            _root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+            _idx = _os.path.join(_root, "subskills", "ppt-effects", "index.md")
+            if _os.path.isfile(_idx):
+                _txt = open(_idx, encoding="utf-8").read()
+                if ("| " + str(eff) + " ") not in _txt:
+                    rep.error("design_brief.animation_effect",
+                              f"animation_effect={eff!r} 不在配方库 index.md 的代号里；"
+                              "先跑 python scripts/list_effects.py 让用户重选")
+
+    # v9.0.4 双模式：overlay（主链叠加动画内核，默认）/ route（换 ppt-master 链）
+    # motion_mode 决定走哪条路；motion_recipe 是 overlay 模式下的动画内核代号。
+    if isinstance(db, dict):
+        _mode = db.get("motion_mode")
+        if _mode is not None and _mode not in ("overlay", "route"):
+            rep.error("design_brief.motion_mode",
+                      f"motion_mode 只能是 overlay 或 route，当前 {_mode!r}；"
+                      "overlay=主链出稿后叠加动画内核（不换链/不加页），route=整套版式走 ppt-master")
+        _mrec = db.get("motion_recipe")
+        if _mrec:
+            import json as _json
+            _root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+            _mr = _os.path.join(_root, "assets", "motion-recipes.json")
+            if _os.path.isfile(_mr):
+                _db = _json.load(open(_mr, encoding="utf-8"))
+                _found = next((r for r in _db["recipes"] if r["id"] == _mrec), None)
+                if _found is None:
+                    rep.error("design_brief.motion_recipe",
+                              f"motion_recipe={_mrec!r} 不在 assets/motion-recipes.json 里")
+                elif _mode == "overlay" and _found.get("overlayable") in ("unit", "equivalent"):
+                    _uk = _found.get("unit_kind", "动画单元")
+                    rep.info("design_brief.motion_recipe",
+                             f"{_mrec}（{_found['name']}）走 {_uk}："
+                             + ("用 scripts/apply_effect_unit.py 注入动画单元；" if _found["overlayable"] == "unit"
+                                else "本包淡入+morph 已等价覆盖，无需注入；")
+                             + ('；'.join(_found.get("conditions", [])) or "无额外条件"))
+                elif _mode == "overlay" and _found.get("overlayable") is False:
+                    rep.error("design_brief.motion_recipe",
+                              f"{_mrec}（{_found['name']}）仍标为不可叠加；请检查 motion-recipes.json")
+                elif _mode == "overlay" and _found.get("overlayable") == "conditional":
+                    rep.info("design_brief.motion_recipe",
+                             f"{_mrec} 的叠加有条件限制：{'；'.join(_found.get('conditions', []))}；"
+                             "浅亮底/无明暗层次的图上会失效，需先确认本稿适用")
+            if _ale is not True:
+                rep.info("design_brief.motion_recipe",
+                         "写了 motion_recipe 但 animation_library_enabled 未置 true；动效不会生效")
 
     _vmc = cfg.get("visual_motifs") or {}
     _vms = db.get("visual_motifs") if isinstance(db, dict) else None
@@ -720,6 +792,19 @@ def validate_plan(plan: dict, cards: dict, cfg: dict, assets: dict, rep: Reporte
         sections = sections if isinstance(sections, list) else []
     vs = assets["systems_data"].get(vs_name, {})
 
+    # v13.2 style_brief：有就校验完整度，缺了给 warn（老计划不该直接失败）
+    _sb = plan.get("style_brief")
+    if not _sb:
+        rep.warn("style_brief", "缺 style_brief，建议先跑 extract_style_brief.py")
+    else:
+        for _k in ("palette", "typography", "background", "decoration",
+                   "image_treatment", "whitespace", "chart_style",
+                   "forbidden", "functional_map"):
+            if not _sb.get(_k):
+                rep.warn("style_brief." + _k, "缺失或为空")
+        if not _sb.get("page_rules"):
+            rep.warn("style_brief.page_rules", "缺页型规则，无法按页型分别构图")
+
     candidates = plan.get("candidates")
     if not isinstance(candidates, list) or len(candidates) != 2:
         rep.error("candidates", f"必须恰好 2 套候选方案，当前 {0 if not isinstance(candidates, list) else len(candidates)} 套")
@@ -761,6 +846,45 @@ def validate_plan(plan: dict, cards: dict, cfg: dict, assets: dict, rep: Reporte
             stype = s.get("slide_type")
             if stype not in SLIDE_TYPES:
                 rep.error(f"{spath}.slide_type", f"非法：{stype!r}，应为 {SLIDE_TYPES}")
+            # ── v13.2 逐页视觉字段（用户 2026-12-04 指定）──────────────
+            # 强制检查三样：page_type 合法、visual_prompt 说清且不含文字烘焙、
+            # editable_overlay 为真。缺一样就报 warn，不阻断但必须看见。
+            _pt = s.get("page_type")
+            if _pt is None:
+                rep.warn(f"{spath}.page_type", "缺 page_type，按 slide_type 推断")
+            elif _pt not in ("cover", "toc", "section_divider", "concept",
+                             "content", "data_chart", "closing"):
+                rep.error(f"{spath}.page_type", f"非法：{_pt!r}")
+
+            _vp = s.get("visual_prompt")
+            if not _vp:
+                rep.warn(f"{spath}.visual_prompt", "缺逐页视觉提示词")
+            else:
+                _vp_s = str(_vp)
+                if len(_vp_s) < 20:
+                    rep.warn(f"{spath}.visual_prompt",
+                             f"太短（{len(_vp_s)} 字），需结合本页主张写场景")
+                # 文字烘焙风险：提示词里出现要写字的动词
+                _bake = [w for w in ("标题", "大字标题", "写文字", "写上", "标注文字",
+                                     "文字内容", "显示数字", "数据标签")
+                         if w in _vp_s]
+                if _bake:
+                    rep.error(f"{spath}.visual_prompt",
+                              f"含文字烘焙风险词 {_bake}：标题/正文/数字/图表文字必须走原生对象")
+                if "text" not in str(s.get("negative_prompt") or "").lower():
+                    rep.warn(f"{spath}.negative_prompt",
+                             "negative_prompt 建议包含 no text，防止生图带字")
+
+            if s.get("editable_overlay") is not True:
+                rep.warn(f"{spath}.editable_overlay",
+                         f"应为 true（当前 {s.get('editable_overlay')!r}），"
+                         "保证文字与图表可编辑")
+
+            _ir = s.get("image_role")
+            if _ir is not None and _ir not in ("background", "texture", "scene",
+                                               "decoration", "none"):
+                rep.error(f"{spath}.image_role", f"非法：{_ir!r}")
+
             lt = s.get("layout_template")
             if lt not in assets["layout_templates"]:
                 rep.error(f"{spath}.layout_template", f"布局模板不存在：{lt!r}（可选：{sorted(assets['layout_templates'])}）")

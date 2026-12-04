@@ -15,15 +15,128 @@
     "photo_source": null,
     "effects": [],
     "elements": [
-      { "type": "shape", "role": "decoration", "shape_type": "rect", "x_in": 1.38, "y_in": 1.72, "w_in": 0.08, "h_in": 0.5, "fill": "secondary", "z_index": 10 },
-      { "type": "icon", "role": "module_title", "icon": "chart-column", "color": "primary", "x_in": 1.5, "y_in": 1.75, "w_in": 0.5, "h_in": 0.5, "z_index": 23 },
-      { "type": "text", "role": "module_title", "text": "模块小标题", "x_in": 2.15, "y_in": 1.75, "w_in": 4.6, "h_in": 0.5, "font_pt": 17, "font": "微软雅黑", "color": "primary", "bold": true, "valign": "middle", "z_index": 26 },
-      { "type": "text", "role": "title", "text": "页面标题", "x_in": 1.38, "y_in": 0.42, "w_in": 11.45, "h_in": 0.95, "font_pt": 26, "font": "微软雅黑", "color": "primary", "bold": true, "align": "left", "valign": "middle", "z_index": 30 },
-      { "type": "text", "role": "body", "text": "正文内容（16pt）", "x_in": 1.38, "y_in": 2.5, "w_in": 6.6, "h_in": 3.3, "font_pt": 16, "font": "微软雅黑", "color": "text", "valign": "top", "z_index": 20 },
-      { "type": "table", "role": "body", "x_in": 8.65, "y_in": 3.3, "w_in": 3.8, "h_in": 2.6, "font_pt": 11, "z_index": 24,
-        "table": { "header_row": true, "col_widths_in": [1.8, 2.0], "rows": [["指标", "数值"], ["覆盖人次", "10300"]] } },
-      { "type": "formula", "role": "body", "text": "增益率 = (本期 − 上期) ÷ 上期 × 100%", "style": "unicode", "x_in": 1.38, "y_in": 6.3, "w_in": 10.6, "h_in": 0.6, "font_pt": 14, "font": "微软雅黑", "color": "text", "z_index": 22 }
-    ]
+      {
+        "type": "shape",
+        "role": "decoration",
+        "shape_type": "rect",
+        "x_in": 1.38,
+        "y_in": 1.72,
+        "w_in": 0.08,
+        "h_in": 0.5,
+        "fill": "secondary",
+        "z_index": 10
+      },
+      {
+        "type": "icon",
+        "role": "module_title",
+        "icon": "chart-column",
+        "color": "primary",
+        "x_in": 1.5,
+        "y_in": 1.75,
+        "w_in": 0.5,
+        "h_in": 0.5,
+        "z_index": 23
+      },
+      {
+        "type": "text",
+        "role": "module_title",
+        "text": "模块小标题",
+        "x_in": 2.15,
+        "y_in": 1.75,
+        "w_in": 4.6,
+        "h_in": 0.5,
+        "font_pt": 17,
+        "font": "微软雅黑",
+        "color": "primary",
+        "bold": true,
+        "valign": "middle",
+        "z_index": 26
+      },
+      {
+        "type": "text",
+        "role": "title",
+        "text": "页面标题",
+        "x_in": 1.38,
+        "y_in": 0.42,
+        "w_in": 11.45,
+        "h_in": 0.95,
+        "font_pt": 26,
+        "font": "微软雅黑",
+        "color": "primary",
+        "bold": true,
+        "align": "left",
+        "valign": "middle",
+        "z_index": 30
+      },
+      {
+        "type": "text",
+        "role": "body",
+        "text": "正文内容（16pt）",
+        "x_in": 1.38,
+        "y_in": 2.5,
+        "w_in": 6.6,
+        "h_in": 3.3,
+        "font_pt": 16,
+        "font": "微软雅黑",
+        "color": "text",
+        "valign": "top",
+        "z_index": 20
+      },
+      {
+        "type": "table",
+        "role": "body",
+        "x_in": 8.65,
+        "y_in": 3.3,
+        "w_in": 3.8,
+        "h_in": 2.6,
+        "font_pt": 11,
+        "z_index": 24,
+        "table": {
+          "header_row": true,
+          "col_widths_in": [
+            1.8,
+            2.0
+          ],
+          "rows": [
+            [
+              "指标",
+              "数值"
+            ],
+            [
+              "覆盖人次",
+              "10300"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "formula",
+        "role": "body",
+        "text": "增益率 = (本期 − 上期) ÷ 上期 × 100%",
+        "style": "unicode",
+        "x_in": 1.38,
+        "y_in": 6.3,
+        "w_in": 10.6,
+        "h_in": 0.6,
+        "font_pt": 14,
+        "font": "微软雅黑",
+        "color": "text",
+        "z_index": 22
+      }
+    ],
+    "page_type": "content",
+    "visual_prompt": "场景描述：…（只写背景/场景/纹理/装饰/无文字视觉层，禁止把标题正文数据写进提示词）",
+    "reference_role": "参考图第 8 页承担「结构分区 + 数据落点」",
+    "composition": "左图右证：左侧实拍占 45%，右侧数据与判断",
+    "visual_anchors": [
+      "主判断句",
+      "主数据",
+      "一张实拍特写"
+    ],
+    "negative_prompt": "no text, no letters, no numbers, no logo, no watermark, no chart labels",
+    "image_role": "background | texture | scene | decoration | none",
+    "editable_overlay": true,
+    "_visual_note": "visual_prompt 必须结合本页 claim 与 style_brief，不能只写通用风格词；editable_overlay=true 表示文字/图表/表格全部走原生对象"
   },
   "brief_intent": {
     "communication_goal": "",
@@ -47,7 +160,56 @@
     "slide_count": 0
   },
   "candidates": [
-    { "candidate_id": "A", "rationale": "", "slides": [] },
-    { "candidate_id": "B", "rationale": "", "slides": [] }
-  ]
+    {
+      "candidate_id": "A",
+      "rationale": "",
+      "slides": []
+    },
+    {
+      "candidate_id": "B",
+      "rationale": "",
+      "slides": []
+    }
+  ],
+  "style_brief": {
+    "_note": "由 scripts/extract_style_brief.py 生成；也可手填。",
+    "palette": {},
+    "typography": {},
+    "background": {},
+    "decoration": {},
+    "image_treatment": {},
+    "whitespace": {},
+    "chart_style": {},
+    "forbidden": [],
+    "skeleton": [],
+    "subject_slots": [],
+    "functional_map": [],
+    "page_rules": {},
+    "confidence": {}
+  },
+  "_per_slide_visual_fields": {
+    "_note": "v13.2 逐页视觉字段。validate_plan.py 会检查 page_type / visual_prompt / editable_overlay 是否齐全；score_deck.py 会检查图片重复与文字烘焙风险。",
+    "page_type": [
+      "cover",
+      "toc",
+      "section_divider",
+      "concept",
+      "content",
+      "data_chart",
+      "closing"
+    ],
+    "image_role": [
+      "background",
+      "texture",
+      "scene",
+      "decoration",
+      "none"
+    ],
+    "rules": [
+      "visual_prompt 只描述背景/场景/纹理/装饰/无文字视觉层",
+      "标题、正文、数字、图表、表格文字一律不进提示词",
+      "negative_prompt 必须包含 no text",
+      "editable_overlay 必须为 true（除非整页确认是背景图）"
+    ]
+  }
 }
